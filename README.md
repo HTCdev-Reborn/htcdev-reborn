@@ -2,7 +2,7 @@
 
 An unofficial community archive of [htcdev.com](https://www.htcdev.com/), HTC's developer site, which HTC plans to close on December 31, 2026.
 
-**Visit the site: [htcdev-reborn.github.io](https://htcdev-reborn.github.io/)**
+**Visit the site: [htcdev-reborn.pages.dev](https://htcdev-reborn.pages.dev/)**
 
 It keeps HTC's bootloader unlock guides, OpenSense SDK documentation, API reference, developer resources and a searchable catalog of every file in the Download Center: 3,974 entries covering 1,702 files.
 
@@ -10,7 +10,7 @@ It keeps HTC's bootloader unlock guides, OpenSense SDK documentation, API refere
 
 This archive cannot unlock a bootloader. Only HTC's server can create the `Unlock_code.bin` file for a phone. If you own an HTC phone, get its file from [HTCdev](https://www.htcdev.com/bootloader/) before December 31, 2026, and keep a copy.
 
-We have asked HTC to release an offline unlock service. Read the [open letter](https://htcdev-reborn.github.io/open-letter/) and see [how you can help](https://htcdev-reborn.github.io/open-letter/#help).
+We have asked HTC to release an offline unlock service. Read the [open letter](https://htcdev-reborn.pages.dev/open-letter/) and see [how you can help](https://htcdev-reborn.pages.dev/open-letter/#help).
 
 ## Status of the downloads
 
