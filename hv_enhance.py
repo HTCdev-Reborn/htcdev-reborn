@@ -299,6 +299,11 @@ def enhance_api(root: pathlib.Path) -> None:
         if "/" in rel:
             package = f.stem == "package-summary"
             names.append(((rel.rsplit("/", 1)[0] if package else rel[:-5]).replace("/", "."), rel, "package" if package else "class"))
+    script = api / "assets/doclava-developer-reference.js"
+    if script.exists():
+        js = script.read_text(encoding="utf-8", errors="replace")
+        script.write_text(js.replace("var full = document.location.pathname;",
+                                     "var full = document.location.pathname.replace(/([^\\/])$/, '$1.html').replace(/\\.html\\.html$/, '.html');", 1), encoding="utf-8")
     data = [{"id": i, "label": label, "link": link, "type": kind} for i, (label, link, kind) in enumerate(sorted(names))]
     (api / "reference/lists.js").write_text("var DATA = " + json.dumps(data) + ";\n", encoding="utf-8")
 
