@@ -103,7 +103,8 @@ REBORN_FOOTER_HTML = (
     '    <div class="rv-theme" role="group" aria-label="Color theme"><button type="button" data-theme="auto" aria-pressed="true">Auto</button>'
     '<button type="button" data-theme="light" aria-pressed="false">Light</button><button type="button" data-theme="dark" aria-pressed="false">Dark</button></div>\n'
     '    <div class="right rv-credit"><span id="rv-cd-text">Official htcdev.com closes Dec 31, 2026</span><br />'
-    'Made by <a href="https://kashcotton.com" target="_blank" rel="noopener">Kash Cotton</a></div>\n'
+    'Made by <a href="https://kashcotton.com" target="_blank" rel="noopener">Kash Cotton</a><br />'
+    'Support this archive: <a href="https://github.com/sponsors/kashcotton" target="_blank" rel="noopener">GitHub Sponsors</a> | <a href="https://ko-fi.com/kashcotton" target="_blank" rel="noopener">Ko-fi</a></div>\n'
     '    <div class="clear"></div>\n'
     '  </div></div>'
 )
@@ -360,6 +361,7 @@ LETTER_PAGE_HTML = render_static_page(
       <li><strong>Save the files your phone needs.</strong> Find your model in the <a href="/devcenter/downloads/">download catalog</a> and keep a copy of its kernel source code and any ROM updates while HTC's server is still up.</li>
       <li><strong>Look for what is missing.</strong> HTC's reference pages for the Media Link HD, DLNA and device admin APIs are already gone from its server. If you have an old copy of the OpenSense SDK or its documentation, please keep it and <a href="https://kashcotton.com" target="_blank" rel="noopener">tell us</a>.</li>
       <li><strong>Pass the letter on inside HTC.</strong> If you work there or know someone who does, please get it to the people who run HTCdev or decide what happens to it. Please do not send us keys, internal files or anything else HTC has not released.</li>
+      <li><strong>Support the archive.</strong> Everything here is free. If you want to help with the time and storage it takes, you can support Kash Cotton, who runs it, through <a href="https://github.com/sponsors/kashcotton" target="_blank" rel="noopener">GitHub Sponsors</a> or <a href="https://ko-fi.com/kashcotton" target="_blank" rel="noopener">Ko-fi</a>. Donations do not go to HTC.</li>
     </ol>
     <div class="rv-box"><strong>Stay safe:</strong> never post your identifier token, <code>Unlock_code.bin</code>, IMEI or serial number in public. Do not pay anyone who claims to sell official HTC unlock codes. Please be kind to HTC's support staff, who did not make this decision.</div>
     </div>

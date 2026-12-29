@@ -45,6 +45,13 @@ python3 hv_serve.py
 
 Once the download files are hosted, add `--files-url https://files.your-domain.example` and keep HTC's folder names (`/RomCode/...`) there.
 
+## Support the archive
+
+Everything here is free. If you want to help with the time and storage it takes, you can support Kash Cotton, who runs the project:
+
+- [GitHub Sponsors](https://github.com/sponsors/kashcotton)
+- [Ko-fi](https://ko-fi.com/kashcotton)
+
 ## Disclaimer
 
 HTCdev Reborn is independent and non-commercial. It is not affiliated with, endorsed by or sponsored by HTC Corporation. HTC, HTCdev and OpenSense are trademarks of HTC Corporation. Original pages, images and files belong to HTC or their licensors. Kernel sources remain under their own licenses, including the GNU General Public License.
