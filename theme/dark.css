@@ -1,0 +1,115 @@
+html { color-scheme: dark; background: #1b1b1b; }
+body { background: #1b1b1b; }
+
+#container { border-color: #383838 !important; background: linear-gradient(#3f3f3f 0, #3a3a3a 78px, #0f0f0f 79px, #0f0f0f 80px, #343434 80px, #1f1f1f 420px) #1f1f1f no-repeat !important; }
+#homepage_marquee_bg, .devcenter .devBubble, .kernel #content_header, #downloads-container, #content_header { background: none !important; }
+#content_divider, #panels, .rv-panels { background: linear-gradient(90deg, transparent, #555 15%, #555 85%, transparent) center top / 100% 1px no-repeat; }
+@media screen and (min-width: 1067px) {
+  #panel_left.panel, #panel_center.panel, .rv-panels .rv-panel-1, .rv-panels .rv-panel-2,
+  .landing_marquee_panel_left, .landing_marquee_panel_center { background: linear-gradient(transparent, #484848 20%, #484848 80%, transparent) right top / 1px 100% no-repeat !important; }
+}
+.event_divider { height: 1px !important; background: #484848 !important; }
+.rv-panel-1 .panel_icon, .devcenter #panel_left .panel_icon { filter: invert(1) brightness(1.5); mix-blend-mode: screen; }
+
+#main, #main p, #main li, #main dt, #main dd, #main td, #main th, #main label, #main .panel, #main font, #main .code, #main .event_date, #main .event_location, #main [style*="color:black"], #main [style*="#4c4c4c"], #main [style*="color: #000000"],
+.homepage_marquee p, .landing_marquee_panel p, .resources #main .landing_marquee_panel_right p, #homepage_marquee_nav.thumbs-list li { color: #cfcfcf !important; text-shadow: none !important; }
+#main h3 font, #main h1, #main h2, #main h3, #main h4, #main h5, #main h6, #main strong, #main b, #main em, #main i, #main .title,
+#homepage_marquee_nav.thumbs-list li.active, #homepage_marquee_nav.thumbs-list li:hover { color: #f0f0f0 !important; text-shadow: none !important; }
+#main a { color: #a5d84c !important; }
+#main a:hover { color: #d3f39a !important; }
+#main .form-error, #side_navigation p { color: #ff9c8f !important; }
+a:focus, button:focus, input:focus, select:focus, textarea:focus, [tabindex="0"]:focus, label.focus { outline-color: #8ab8ff !important; }
+
+#main .green-button span, #main .green-button-big span, #main .green-button-small span { color: #142600 !important; }
+#main .white-button, #main .white-button span { background-image: none; }
+#main .white-button { height: 28px; padding: 0; border: 1px solid #6a6a6a; border-radius: 15px; background-color: #3a3a3a; }
+#main .white-button span { height: 28px; padding: 0 18px; color: #ececec !important; text-shadow: none; }
+#main table.downloads .white-button span { padding: 0 14px; }
+#main .white-button:hover { background-color: #4a4a4a; }
+
+#side_navigation { border: 1px solid #454545; border-radius: 4px; background: #262626; }
+#side_navigation_border_top, #side_navigation_border_bottom { background: none; }
+#main #side_navigation a { color: #cfcfcf !important; }
+#main #side_navigation a:hover, #main #side_navigation a[aria-current] { color: #fff !important; }
+#side_navigation h2, #side_navigation ul { border-color: #454545; }
+
+#content_article.step li, #content_article h2, #content_article hr { border-color: #4a4a4a; }
+#main .codeblock, #main pre, #main code, #main .syntaxhighlighter { border-color: #454545; background: #141414 !important; color: #e4e4e4 !important; }
+#main pre { padding: 12px 14px; border-radius: 4px; }
+#main pre code, #main .codeblock code { border: 0; background: none !important; }
+#main code span[style], #main .codeblock span[style], #main pre span[style] { color: #b9dcff !important; }
+#main code span[style*="007700"], #main .codeblock span[style*="007700"], #main pre span[style*="007700"] { color: #a5d84c !important; }
+#main td { background-color: transparent !important; }
+#main table { border-color: #454545; }
+.rv-box, .rv-notice, #reborn-token-result { border-color: #454545 !important; background: #262626 !important; color: #cfcfcf !important; }
+.rv-notice { border-left-color: #69b40f !important; }
+#main .rv-table { background: #222; }
+.rv-table, .rv-table th, .rv-table td, .rv-table tr { border-color: #454545 !important; }
+#main .rv-table th { background: #333; }
+
+img[src$="/android_device-02.png"] { content: url(/assets/img/dark-android-device.png); }
+img[src$="/Android_Header-02.png"] { content: url(/assets/img/dark-android-header.png); }
+img[src$="/devcenter/android_header.png"] { content: url(/assets/img/dark-android-folder.png); }
+img[src$="/HTCHomepageHero.png"] { content: url(/assets/img/dark-windows-phones.png); }
+img[src$="/Bluetooth-watch-03b.png"] { content: url(/assets/img/dark-watch.png); }
+img[src$="/resources_windows_device.png"] { content: url(/assets/img/dark-windows-device.png); }
+
+#content_article.step li img, #main img[src*="/affiliates/"], #main img[src*="/sidebar/resources_"], #main img[src$="/Unlock_Process.png"], #main img[src$="/Parrallax_Barrier.png"], #main img[src$="/ir.png"] { padding: 10px; border-radius: 6px; background: #f2f2f2; box-sizing: border-box; }
+
+#main select, #main textarea, #main input[type="text"], #main #bootloader_text { border: 1px solid #5c5c5c; background: #141414; color: #ececec; }
+
+#downloads-container a.ui-selectmenu, #keyword-box input.text { border: 1px solid #5c5c5c; border-radius: 4px; background: #2b2b2b; box-sizing: border-box; }
+#main a.ui-selectmenu, #main a.ui-selectmenu span, #keyword-box input.text { color: #dcdcdc !important; text-shadow: none; }
+#downloads-container a.ui-selectmenu .ui-selectmenu-icon { right: 12px; left: auto; top: 9px; width: 6px; height: 6px; margin: 0; border: solid #cfcfcf; border-width: 0 2px 2px 0; background: none; transform: rotate(45deg); }
+ul.ui-selectmenu-menu, .ui-selectmenu-menu ul, .ui-selectmenu-menu li { border-color: #5c5c5c !important; background: #2b2b2b !important; }
+.ui-selectmenu-menu li a { color: #dcdcdc !important; }
+.ui-selectmenu-menu li a:hover, .ui-selectmenu-menu li.ui-selectmenu-item-focus a { background: #4a4a4a !important; color: #fff !important; }
+#downloads-container .divider { opacity: .35; }
+#main table.downloads tr.light { background: #2a2a2a; }
+#main table.downloads tr.dark { background: #232323; }
+#main table.downloads tr, #main table.downloads td, #main table.downloads th { border-color: #454545 !important; background-image: none !important; }
+table.downloads tbody td:before { color: #a8a8a8 !important; }
+#main .Paginator a, #main .Paginator span { border-color: #5c5c5c; background: #2b2b2b; color: #cfcfcf !important; }
+#main .Paginator a { color: #a5d84c !important; }
+#main .Paginator .this-page { background: #69b40f; color: #0d1a00 !important; }
+#main .Paginator .total, #main .Paginator .break, #main .Paginator .rv-sr { border: 0; background: none; }
+
+#downloads-container label.choice { position: relative; background: none; }
+#downloads-container .custom-radio input { opacity: 0; }
+#downloads-container label.choice:before { content: ""; position: absolute; left: 6px; top: 50%; width: 12px; height: 12px; margin-top: -7px; border: 1px solid #8a8a8a; border-radius: 50%; background: #2b2b2b; }
+#downloads-container label.choice.checked:before { border-color: #8fd02f; background: radial-gradient(#8fd02f 45%, #2b2b2b 52%); }
+
+#footer_container { background: #161616; }
+#footer, #footer a, #footer #footer_logo .rv-footer-sub { color: #b0b0b0; }
+#footer a:hover { color: #fff; }
+#footer #footer_logo { background-image: url(/assets/img/htcdev-logo-footer-dark.png); }
+.rv-theme button { border-color: #5c5c5c; background: #262626; color: #cfcfcf; }
+.rv-theme button:hover { color: #fff; }
+.rv-theme button[aria-pressed="true"] { border-color: #d8d8d8; background: #d8d8d8; color: #1b1b1b; }
+
+@media screen and (max-width: 1066px) {
+  #container { background: linear-gradient(#2e2e2e, #1f1f1f 480px) #1f1f1f no-repeat !important; }
+  .panel, .landing_marquee_panel { background: none !important; }
+}
+@media screen and (max-width: 700px) {
+  .rv-js .rv-section, .rv-js .rv-filter { color: #a5d84c; }
+  .rv-js .rv-section, .rv-js .rv-open #side_navigation, #homepage_marquee_nav.thumbs-list li, .landing_marquee_panel, #main .panel, .rv-table tr { border-color: #454545 !important; }
+  .rv-js .rv-open #side_navigation, #main .rv-table, .rv-notice { background: none !important; }
+  #panels, .rv-panels { background: none; }
+  #downloads-container a.ui-selectmenu .ui-selectmenu-icon { top: 14px; }
+  #main table.downloads tbody tr.light, #main table.downloads tbody tr.dark { background: none; }
+  #main table.downloads tbody td, #main table.downloads tbody td p { color: #bdbdbd !important; }
+  #main table.downloads tbody td.download_date p { color: #f0f0f0 !important; }
+  #main .Paginator .this-page { background: none; color: #f0f0f0 !important; }
+}
+#main img[src$="htc-fetch-logo"] { filter: invert(1) hue-rotate(180deg); }
+.rv-email, .rv-help { border-color: #454545; }
+#main .rv-email label { color: #e4e4e4; }
+.rv-email input, .rv-email textarea { border-color: #6a6a6a; background: #2b2b2b; color: #e4e4e4; }
+#main a#rv-email-open { border-color: #6a6a6a; background: #3a3a3a; color: #e4e4e4 !important; }
+@media screen and (min-width: 701px) {
+  #homepage_marquee_nav.thumbs-list li .thumb { box-sizing: border-box; border: 1px solid #555; border-radius: 5px; background: #2c2c2c; background: linear-gradient(#3d3d3d, #262626); }
+  #homepage_marquee_nav.thumbs-list li:hover .thumb { border-color: #8a8a8a; background: linear-gradient(#4a4a4a, #303030); }
+  #homepage_marquee_nav.thumbs-list li.active .thumb, #homepage_marquee_nav.thumbs-list li.active:hover .thumb { border-color: #8fd02f; background: linear-gradient(#4a4a4a, #303030); }
+  #homepage_marquee_nav.thumbs-list li .thumb img { margin-top: 18px; }
+}

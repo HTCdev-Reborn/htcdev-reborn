@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-28T20:18:13.510960+00:00",
+  "source": "https://www.htcdev.com/devcenter/downloads",
+  "total_table_entries": 1174,
+  "unique_files": 724,
+  "dropdown_devices_count": 161,
+  "unique_devices_in_entries": 152,
+  "estimated_total_bytes": 247153779155,
+  "estimated_total_gb": 230.18,
+  "estimated_total_tb": 0.2248,
+  "files_with_unknown_size": 20,
+  "type_counts": {
+    "zip": 49,
+    "CRC": 378,
+    "MR 1": 86,
+    "MR": 163,
+    "MR 2": 33,
+    "MR 3": 24,
+    "QMR": 1,
+    "N/A": 19,
+    "Framework Support Files": 6,
+    "Stock UI": 2,
+    "MR 4": 1,
+    "RUU": 6
+  },
+  "mode": "devices",
+  "devices_scanned": 161,
+  "pages_scanned": 0
+}

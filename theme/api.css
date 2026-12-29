@@ -1,0 +1,20 @@
+@media screen and (max-width: 700px) {
+  html, body { overflow: auto !important; height: auto !important; }
+  #header { height: auto; padding: 8px; }
+  #headerLeft { display: none; }
+  #headerRight { position: static; width: auto; padding: 0; text-align: left; }
+  #search, #searchForm, .gsc-search-box { width: 100%; }
+  #search_autocomplete { width: 100% !important; box-sizing: border-box; height: 36px; font-size: 16px; }
+  .gsc-search-button, #api-level-toggle { display: none; }
+  #body-content { position: static !important; }
+  #side-nav, #swapper, #nav-panels, #resize-packages-nav, #packages-nav, #classes-nav, #doc-content { position: static !important; float: none; width: auto !important; height: auto !important; max-height: none !important; margin: 0 !important; }
+  #packages-nav, #classes-nav { max-height: 190px !important; overflow: auto !important; }
+  #side-nav li a { display: inline-block; padding: 5px 0; }
+  #devdoc-nav, #nav-swap, .ui-resizable-handle { display: none !important; }
+  #doc-content { overflow: visible !important; border: 0 !important; }
+  #jd-content { padding: 0 12px; overflow-wrap: anywhere; }
+  #jd-content table, #jd-content pre { display: block; max-width: 100%; overflow-x: auto; }
+  #jd-content table * { overflow-wrap: normal; }
+  #side-nav li { padding-left: 10px; }
+  #jd-header h1 { font-size: 20px; }
+}

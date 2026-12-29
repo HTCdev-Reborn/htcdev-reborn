@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/README.md
+!/hv_mirror.py
+!/hv_inventory.py
+!/hv_deep_discover.py
+!/hv_revival.py
+!/hv_enhance.py
+!/hv_serve.py
+!/theme/
+!/assets/
+!/archive/
+/archive/*
+!/archive/inventory/
+.DS_Store
+__pycache__/
