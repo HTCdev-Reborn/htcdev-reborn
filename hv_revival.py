@@ -98,6 +98,7 @@ REBORN_FOOTER_HTML = (
     '        <li><a href="/how-it-works/">How It Works</a></li>\n'
     '        <li><a href="/open-letter/">Open Letter to HTC</a></li>\n'
     '        <li><a href="/community/">Community &amp; Drivers</a></li>\n'
+    '        <li><a href="https://github.com/HTCdev-Reborn" target="_blank" rel="noopener">GitHub</a></li>\n'
     '      </ul>\n'
     '    </div>\n'
     '    <div class="rv-theme" role="group" aria-label="Color theme"><button type="button" data-theme="auto" aria-pressed="true">Auto</button>'

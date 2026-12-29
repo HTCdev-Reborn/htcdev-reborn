@@ -28,6 +28,7 @@ This is the code that builds the site. It needs Python 3 and nothing else.
 | `hv_revival.py` | Builds the site |
 | `hv_enhance.py` | Adds titles, accessibility fixes, search engine data and security policies during the build |
 | `hv_serve.py` | Previews the built site at `http://127.0.0.1:8765/` |
+| `publish.sh` | Rebuilds the site and publishes it |
 | `theme/` | Everything Reborn adds to HTC's design: phone layout, dark mode, menus and search |
 | `archive/inventory/` | The download catalog as JSON and CSV |
 
@@ -42,6 +43,8 @@ python3 hv_serve.py
 ```
 
 `hv_mirror.py` only works while htcdev.com is online. A few pages on the published site were recovered from the Wayback Machine, so your own copy will not include them.
+
+Maintainers publish with `./publish.sh "What changed"`. It pushes the built site to its own repository, and each push there updates GitHub Pages and Cloudflare Pages.
 
 Once the download files are hosted, add `--files-url https://files.your-domain.example` and keep HTC's folder names (`/RomCode/...`) there.
 
