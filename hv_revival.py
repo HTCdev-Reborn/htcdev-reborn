@@ -477,14 +477,30 @@ STATUS_PAGE_HTML = render_static_page(
 
     <h2>Already finished</h2>
     <ul>
-      <li><strong>Download Center:</strong> 1,682 of the 1,702 files in HTC's catalog are saved. The rest could not be downloaded from HTC.</li>
+      <li><strong>Download Center:</strong> 1,689 of the 1,702 downloads in HTC's catalog are saved.</li>
+      <li><strong>Recovered files:</strong> Some catalog links had the wrong name, and a few files were never listed. We found six more on HTC's server, including the Android 2.3 update for the HTC Desire. They have <a href="https://archive.org/details/htcdev-reborn-files-recovered" target="_blank" rel="noopener">their own page on Internet Archive</a>.</li>
       <li><strong>Website:</strong> HTC's public pages are saved, plus 195 older files found through the Wayback Machine. They are on <a href="https://archive.org/details/htcdev-reborn-site-and-catalog-2026" target="_blank" rel="noopener">Internet Archive</a>.</li>
     </ul>
+
+    <h2>Files we still need</h2>
+    <p>HTC's server no longer has these kernel sources. If you have a copy of any of them, please <a href="https://github.com/HTCdev-Reborn/htcdev-reborn/issues" target="_blank" rel="noopener">tell us on GitHub</a>.</p>
+    <ul>
+      <li><strong>Dream:</strong> dream_9af60ed4.tar.bz2</li>
+      <li><strong>Magic:</strong> sapphire.hep-357975db.tar.bz2</li>
+      <li><strong>Hero:</strong> kernel_hero_0078c992.tar.bz2</li>
+      <li><strong>Hero (Sprint):</strong> heroc_ef05d31a.tar.bz2</li>
+      <li><strong>Droid Eris:</strong> desirec_2.6.29_8a03cb9a.tar.bz2</li>
+      <li><strong>Droid Incredible:</strong> incrediblec_cc1c2268.tar.bz2</li>
+      <li><strong>Legend:</strong> legend_13be9c9c.tar.bz2</li>
+      <li><strong>Incredible S:</strong> vivo-2.6.35-GB_MR.tar.bz2</li>
+      <li><strong>X2-HT (SoftBank):</strong> ocluhljapan-4.4.192-perf+.tar.gz</li>
+    </ul>
+    <p>Four more catalog entries never named a file, so we can't tell for certain what they were.</p>
 
     <h2>Check your files</h2>
     <p>These lists hold the SHA-256 checksum of every saved file, so you can confirm that a copy is complete and unchanged.</p>
     <ul>
-      <li><a href="/assets/data/SHA256SUMS.txt">Download Center checksums</a> (1,682 files)</li>
+      <li><a href="/assets/data/SHA256SUMS.txt">Download Center checksums</a> (1,688 files)</li>
       <li><a href="/assets/data/SHA256SUMS_deep_rip.txt">Older website file checksums</a> (195 files)</li>
     </ul>
     </div>
