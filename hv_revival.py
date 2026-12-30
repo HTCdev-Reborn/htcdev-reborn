@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from urllib.parse import quote
 
-from hv_enhance import enhance_site, page_path, preview_tags
+from hv_enhance import IA_SEARCH, STATUS_FEED, enhance_site, page_path, preview_tags
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -96,6 +96,7 @@ REBORN_FOOTER_HTML = (
     '        <li><a href="/legal/privacy/">Privacy Policy</a></li>\n'
     '        <li><a href="/about">About HTCdev</a></li>\n'
     '        <li><a href="/how-it-works/">How It Works</a></li>\n'
+    '        <li><a href="/status/">Archive Status</a></li>\n'
     '        <li><a href="/open-letter/">Open Letter to HTC</a></li>\n'
     '        <li><a href="/community/">Community &amp; Drivers</a></li>\n'
     '        <li><a href="https://github.com/HTCdev-Reborn" target="_blank" rel="noopener">GitHub</a></li>\n'
@@ -439,7 +440,57 @@ PRIVACY_PAGE_HTML = render_static_page(
     """
 )
 
+STATUS_PAGE_HTML = render_static_page(
+    "Archive Status",
+    f"""
+    <div id="rv-status-page" class="st" data-feed="{STATUS_FEED}">
+    <p class="st-intro">We saved the files HTC still offered in its Download Center. Now we are uploading them to places where they can stay after HTC closes htcdev.com on December 31, 2026. This page shows how far along that is.</p>
+    <p class="st-updated"><span class="st-light" id="st-light"></span><span id="st-updated">Loading live progress&hellip;</span></p>
+    <noscript><p class="rv-notice">Live progress needs JavaScript. You can also see the uploaded files directly on <a href="{IA_SEARCH}" target="_blank" rel="noopener">Internet Archive</a>.</p></noscript>
 
+    <div class="st-pair">
+      <div class="st-half">
+        <h2>Internet Archive</h2>
+        <p>The public copy. Anyone can download from it.</p>
+        <p class="st-percent" id="st-ia-percent">&ndash;</p>
+        <div class="st-bar st-big"><div id="st-ia-bar"></div></div>
+        <dl id="st-ia-facts"></dl>
+      </div>
+      <div class="st-half st-second">
+        <h2>Google Drive</h2>
+        <p>A private backup, in case the public copy is ever lost.</p>
+        <p class="st-percent" id="st-drive-percent">&ndash;</p>
+        <div class="st-bar st-big"><div id="st-drive-bar"></div></div>
+        <dl id="st-drive-facts"></dl>
+      </div>
+    </div>
+
+    <h2>Uploading to Internet Archive now</h2>
+    <ul class="st-list" id="st-now"><li class="st-empty">Waiting for the first report.</li></ul>
+
+    <h2>Internet Archive by part</h2>
+    <p>The files are in alphabetical order, split into parts of about 60 GB. Each part has its own page and torrent once its upload has started.</p>
+    <ul class="st-list" id="st-parts"><li class="st-empty">Waiting for the first report.</li></ul>
+
+    <h2 id="st-log-title">Upload log</h2>
+    <div class="st-log" tabindex="0" role="region" aria-labelledby="st-log-title"><ul class="st-list" id="st-log"><li class="st-empty">Waiting for the first report.</li></ul></div>
+
+    <h2>Already finished</h2>
+    <ul>
+      <li><strong>Download Center:</strong> 1,682 of the 1,702 files in HTC's catalog are saved. The rest could not be downloaded from HTC.</li>
+      <li><strong>Website:</strong> HTC's public pages are saved, plus 195 older files found through the Wayback Machine. They are on <a href="https://archive.org/details/htcdev-reborn-site-and-catalog-2026" target="_blank" rel="noopener">Internet Archive</a>.</li>
+    </ul>
+
+    <h2>Check your files</h2>
+    <p>These lists hold the SHA-256 checksum of every saved file, so you can confirm that a copy is complete and unchanged.</p>
+    <ul>
+      <li><a href="/assets/data/SHA256SUMS.txt">Download Center checksums</a> (1,682 files)</li>
+      <li><a href="/assets/data/SHA256SUMS_deep_rip.txt">Older website file checksums</a> (195 files)</li>
+    </ul>
+    </div>
+    <script type="text/javascript" src="/assets/js/status.js"></script>
+    """
+)
 
 
 def rebrand_html(content: str, is_downloads_page: bool = False, is_unlock_wizard: bool = False) -> str:
@@ -574,6 +625,7 @@ def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory
         "how-it-works/index.html": HOW_IT_WORKS_PAGE_HTML,
         "legal/terms/index.html": TERMS_PAGE_HTML,
         "legal/privacy/index.html": PRIVACY_PAGE_HTML,
+        "status/index.html": STATUS_PAGE_HTML,
     }
     for rel_path, page_html in extra_pages.items():
         dest = revival_root / rel_path
@@ -593,6 +645,16 @@ def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory
             r["url"] = file_url(r["url"], files_url)
         data_dest.write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")
         print(f"[revival] Copied offline downloads index ({inventory_json.stat().st_size / 1024:.1f} KB)")
+
+    data_dir = revival_root / "assets" / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for src_rel, dst_name in (
+        ("archive/SHA256SUMS.txt", "SHA256SUMS.txt"),
+        ("archive/SHA256SUMS_deep_rip.txt", "SHA256SUMS_deep_rip.txt"),
+    ):
+        src_p = pathlib.Path(src_rel)
+        if src_p.exists():
+            shutil.copy2(src_p, data_dir / dst_name)
 
     enhance_site(revival_root, base_url, files_url)
     if final_root.exists():

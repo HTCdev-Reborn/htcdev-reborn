@@ -9,6 +9,8 @@ import re
 import shutil
 
 SITE_NAME = "HTCdev Reborn"
+STATUS_FEED = "https://htcdev-reborn-status.kashccotton.workers.dev/"
+IA_SEARCH = "https://archive.org/search?query=htcdev-reborn"
 OSDK = "devcenter/opensense-sdk/"
 BLE = OSDK + "bluetooth-smart/"
 LEG = OSDK + "legacy-apis/"
@@ -63,6 +65,7 @@ PAGES = {
     "open-letter/": ("An Open Letter to HTC About Bootloader Unlocking", "A public request to HTC: release an offline bootloader unlock service before HTCdev closes on December 31, 2026."),
     "community/": ("HTC Drivers, S-OFF and Unlock Resources", "HTC USB drivers, ADB and fastboot tools, and community S-OFF and unlock methods by device."),
     "how-it-works/": ("How HTCdev Reborn Works", "What this unofficial archive preserves, how its download catalog works, and why it cannot sign unlock codes."),
+    "status/": ("Archive Status and Upload Log", "Live progress of the HTCdev Reborn file archive: what is uploaded to Internet Archive, what is left, and the latest files."),
     "legal/terms/": ("Terms and Non-Affiliation Disclaimer", "HTCdev Reborn is an independent archive and is not affiliated with HTC Corporation. Read the terms of use."),
     "legal/privacy/": ("Privacy Policy", "HTCdev Reborn has no accounts, ads, trackers or analytics. Read the privacy policy."),
     "terms/": ("Original HTCdev Terms of Use (2013)", "HTC's original HTCdev website terms of use, dated October 23, 2013, kept for reference."),
@@ -228,13 +231,13 @@ LETTER_BANNER = ('<div class="rv-banner" role="region" aria-label="Open letter t
 
 HTC_DOWNLOADS = "https://www.htcdev.com/devcenter/downloads"
 DOWNLOAD_NOTICE = (
-    f'<p class="rv-notice"><strong>Downloads open HTC\'s own site for now.</strong> We are actively archiving every file in this catalog, but that work is not finished. '
-    f'Until it is, the buttons take you to <a href="{HTC_DOWNLOADS}">HTC\'s download page</a>, which HTC plans to close on December 31, 2026. If you need a file, save it now.</p>\n')
+    f'<p class="rv-notice"><strong>Downloads open HTC\'s own site for now.</strong> We saved the files HTC still offered and are <a href="/status/">uploading them now</a>. '
+    f'Until that is finished, the buttons take you to <a href="{HTC_DOWNLOADS}">HTC\'s download page</a>, which HTC plans to close on December 31, 2026. If you need a file, save it now.</p>\n')
 
 SAFE_PACKAGE = r'''if(/^\/api\/(?!.*\.\.)[\w\/.\-]+(#[\w.()\-, ]*)?$/.test(packageUrl || '') && $("#api").length){'''
 
 
-def secure_html(t: str, inline_handlers: bool = False) -> str:
+def secure_html(t: str, inline_handlers: bool = False, connect: str = "") -> str:
     t = t.replace('if(packageUrl && $("#api")){', SAFE_PACKAGE)
 
     def blank(m):
@@ -246,6 +249,7 @@ def secure_html(t: str, inline_handlers: bool = False) -> str:
         digest = lambda b: base64.b64encode(hashlib.sha256(b.replace("\r\n", "\n").encode()).digest()).decode()
         hashes = "".join(f" 'sha256-{h}'" for h in dict.fromkeys(map(digest, found)))
     policy = ("default-src 'self'; script-src 'self' 'unsafe-inline'" + hashes + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+              + (f"connect-src 'self' {connect}; " if connect else "") +
               "object-src 'none'; base-uri 'none'; form-action 'none'")
     tag = f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n'
     if '<meta charset="UTF-8">' in t:
@@ -470,7 +474,7 @@ def enhance_html(t: str, path: str, base: str, root: pathlib.Path, files_url: st
     t = t.replace('<ul id="homepage_marquee_nav"', '<ul id="homepage_marquee_nav" aria-label="Featured tools"')
     t = re.sub(r'<li class="(homepage_marquee_\w+)">(.*?)</li>',
                r'<li class="\1"><div class="rv-pick" role="button" tabindex="0" aria-pressed="false">\2</div></li>', t, flags=re.S)
-    return secure_html(t)
+    return secure_html(t, connect=STATUS_FEED if path == "status/" else "")
 
 
 def llms_txt(base: str, entries: list[dict], files_url: str = "") -> str:
@@ -530,7 +534,7 @@ Prefer the JSON to the search page, which shows 15 rows at a time using JavaScri
 
 ## About this archive
 
-{links(["how-it-works/", "open-letter/", "community/", "legal/terms/", "legal/privacy/"])}
+{links(["how-it-works/", "status/", "open-letter/", "community/", "legal/terms/", "legal/privacy/"])}
 
 ## Optional
 

@@ -30,6 +30,7 @@ This is the code that builds the site. It needs Python 3 and nothing else.
 | `hv_serve.py` | Previews the built site at `http://127.0.0.1:8765/` |
 | `publish.sh` | Rebuilds the site and publishes it |
 | `theme/` | Everything Reborn adds to HTC's design: phone layout, dark mode, menus and search |
+| `status/` | Live upload progress: `report.py` runs on the computer doing the uploads, `worker.js` is the Cloudflare Worker that passes its reports to the status page |
 | `archive/inventory/` | The download catalog as JSON and CSV |
 
 The raw copy of HTC's pages is not here. The finished site is in [HTCdev-Reborn.github.io](https://github.com/HTCdev-Reborn/HTCdev-Reborn.github.io).

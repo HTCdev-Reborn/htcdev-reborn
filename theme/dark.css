@@ -113,3 +113,12 @@ table.downloads tbody td:before { color: #a8a8a8 !important; }
   #homepage_marquee_nav.thumbs-list li.active .thumb, #homepage_marquee_nav.thumbs-list li.active:hover .thumb { border-color: #8fd02f; background: linear-gradient(#4a4a4a, #303030); }
   #homepage_marquee_nav.thumbs-list li .thumb img { margin-top: 18px; }
 }
+.st-updated { border-color: #454545; background: linear-gradient(#333, #262626); }
+.st-second { background-image: linear-gradient(transparent, #484848 20%, #484848 80%, transparent); background-size: 1px 100%; }
+#main .st-percent, #main .st-half dd, #main .st-file { color: #f0f0f0 !important; }
+#main .st-half dt, #main .st-time { color: #bdbdbd !important; }
+.st-bar { border-color: #555; background: linear-gradient(#111, #2b2b2b); }
+.rv-body ul.st-list, .rv-body .st-list li, .st-log, .st-second { border-color: #454545; }
+.rv-body .st-list li { background: #222; }
+.rv-body .st-list li:nth-child(even) { background: #2a2a2a; }
+@media screen and (max-width: 700px) { .st-second { background: none; } }

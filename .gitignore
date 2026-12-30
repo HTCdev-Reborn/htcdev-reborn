@@ -8,10 +8,13 @@
 !/hv_enhance.py
 !/hv_serve.py
 !/publish.sh
+!/status/
 !/theme/
 !/assets/
 !/archive/
 /archive/*
 !/archive/inventory/
+/archive/inventory/status.json
 .DS_Store
 __pycache__/
+.wrangler/
