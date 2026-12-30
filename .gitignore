@@ -14,7 +14,6 @@
 !/archive/
 /archive/*
 !/archive/inventory/
-/archive/inventory/status.json
 .DS_Store
 __pycache__/
 .wrangler/

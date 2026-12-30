@@ -18,6 +18,7 @@ AGENT = "status-reporter/1.0"
 ITEM = "htcdev-reborn-files-part-{:02d}"
 RECHECK = 600
 WINDOW = 6 * 3600
+IA_WINDOW = 2 * 3600
 LOG_ROWS = 60
 
 
@@ -117,10 +118,10 @@ def build(cache):
     copied, drive_rate = drive_log(files)
     drive_done = {n for n in cache.get("drive", []) if n in files} | set(copied)
     ia_done = {n: t for found in cache.get("ia", {}).values() for n, t in found.items() if n in files}
-    since = now - WINDOW
-    ia_rate = sum(files[n] for n, t in ia_done.items() if t > since) / WINDOW
+    since = now - IA_WINDOW
+    ia_rate = sum(files[n] for n, t in ia_done.items() if t > since) / IA_WINDOW
 
-    ia = summary(ia_done, files, ia_rate, running(r"hv_ia_upload\.py|upload htcdev-reborn-files-part"))
+    ia = summary(ia_done, files, ia_rate, running(r"hv_ia_(upload|parallel)\.py|upload htcdev-reborn-files-part"))
     ia["now"] = uploading_now(files) if ia["state"] == "uploading" else []
     ia["parts"] = [{"part": number, "files": len(cache.get("ia", {}).get(str(number), {})), "of": len(names),
                     "bytes": sum(files.get(n, 0) for n in cache.get("ia", {}).get(str(number), {})),
