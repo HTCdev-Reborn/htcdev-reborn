@@ -33,7 +33,7 @@
   if (!el) return;
   var left = Date.UTC(2026, 11, 31, 23, 59, 59) - (new Date()).getTime();
   var days = Math.floor(left / 86400000);
-  el.innerHTML = left <= 0 ? 'Official htcdev.com closed Dec 31, 2026'
+  el.innerHTML = left <= 0 ? 'HTC planned to close htcdev.com on Dec 31, 2026'
     : days < 1 ? 'Official htcdev.com closes today'
     : 'Official htcdev.com closes in ' + days + (days === 1 ? ' day' : ' days');
 })();

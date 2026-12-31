@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import fcntl
+import http.client
 import json
 import os
 import pathlib
@@ -38,6 +39,18 @@ def fetch(url, data=None, headers=None, method="GET"):
     req = urllib.request.Request(url, data=data, method=method, headers={"User-Agent": AGENT, **(headers or {})})
     with urllib.request.urlopen(req, timeout=40) as r:
         return r.read()
+
+
+def htcdev_up():
+    for page in ("", "bootloader/"):
+        try:
+            req = urllib.request.Request("https://www.htcdev.com/" + page, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if b'id="footer_container"' in r.read():
+                    return True
+        except (OSError, ValueError, http.client.HTTPException):
+            pass
+    return False
 
 
 def running(pattern):
@@ -130,7 +143,7 @@ def build(cache):
                     "total": sum(files.get(n, 0) for n in names)} for number, names in parts.items()]
     log = [{"time": t, "to": to, "name": n, "bytes": files[n]} for to, rows in (("drive", copied), ("ia", ia_done)) for n, t in rows.items() if t]
     log.sort(key=lambda r: (-r["time"], r["name"]))
-    return {"time": int(now), "total": {"files": len(files), "bytes": sum(files.values())},
+    return {"time": int(now), "htcdev": htcdev_up(), "total": {"files": len(files), "bytes": sum(files.values())},
             "drive": summary(drive_done, files, drive_rate, running("rclone copy")), "ia": ia, "log": log[:LOG_ROWS]}
 
 

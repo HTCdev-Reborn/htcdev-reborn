@@ -16,7 +16,7 @@ if [ -e archive/revival/member ] || grep -rqE "name=[\"']XID[\"']" --include='*.
 fi
 
 git clone -q --depth 1 "$site_repo" "$work/site"
-rsync -a --delete --exclude .git --exclude .github --exclude .DS_Store archive/revival/ "$work/site/"
+rsync -a --delete --exclude .git --exclude .github --exclude /closed.json --exclude .DS_Store archive/revival/ "$work/site/"
 
 save() {
   git -C "$1" add -A

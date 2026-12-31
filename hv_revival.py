@@ -432,6 +432,8 @@ PRIVACY_PAGE_HTML = render_static_page(
       <li><strong>No tracking cookies:</strong> If you pick Light or Dark in the footer, that choice is saved in your own browser. The API reference saves its panel sizes the same way, in a cookie that is never used for tracking.</li>
     </ul>
 
+    <p>Pages check one small file on our GitHub Pages site to find out whether htcdev.com is still online, and the <a href="/status/">status page</a> loads live progress from Cloudflare. As with any web request, GitHub or Cloudflare can see your IP address. We send nothing else.</p>
+
     <h3>3. Local Browser Processing</h3>
     <p>When you search or filter the <a href="/devcenter/downloads">Downloads</a> catalog or test a device identifier token format on the <a href="/bootloader/unlock-instructions/page-2">Bootloader Unlock Instructions</a> page, all processing happens 100% locally inside your web browser. Nothing you type or paste is transmitted to any server.</p>
 

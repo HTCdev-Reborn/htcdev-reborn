@@ -10,6 +10,7 @@ import shutil
 
 SITE_NAME = "HTCdev Reborn"
 STATUS_FEED = "https://htcdev-reborn-status.kashccotton.workers.dev/"
+CLOSED_FLAG = "https://htcdev-reborn.github.io/closed.json"
 IA_SEARCH = "https://archive.org/search?query=htcdev-reborn"
 SITE_VERIFICATION = {"google-site-verification": "mPP41fR0dl71wG2KoKNNR8BN9KoxFY9ZCNEyTinYhgI", "msvalidate.01": ""}
 OSDK = "devcenter/opensense-sdk/"
@@ -450,7 +451,7 @@ def enhance_html(t: str, path: str, base: str, root: pathlib.Path, files_url: st
     t = re.sub(r'<meta charset="UTF-8"\s*/?>', "", t, flags=re.I)
     t = re.sub(r"<title>.*?</title>", lambda _: _head(path, base), t, count=1, flags=re.S)
     t = t.replace("</head>", '<link rel="stylesheet" href="/assets/css/reborn.css">\n' + DARK_LINK.format("dark.css") + "</head>", 1)
-    t = t.replace("</body>", '<script type="text/javascript" src="/assets/js/reborn.js"></script>\n</body>', 1)
+    t = t.replace("</body>", '<script type="text/javascript" src="/assets/js/reborn.js"></script>\n<script type="text/javascript" src="/assets/js/memorial.js"></script>\n</body>', 1)
 
     t = re.sub(r"(<body[^>]*>)", r'\1\n<a class="rv-skip" href="#main">Skip to main content</a>\n' + LETTER_BANNER, t, count=1)
     t = t.replace('<div id="nav">', '<div id="nav" role="banner">', 1)
@@ -534,7 +535,7 @@ def enhance_html(t: str, path: str, base: str, root: pathlib.Path, files_url: st
     t = t.replace('<ul id="homepage_marquee_nav"', '<ul id="homepage_marquee_nav" aria-label="Featured tools"')
     t = re.sub(r'<li class="(homepage_marquee_\w+)">(.*?)</li>',
                r'<li class="\1"><div class="rv-pick" role="button" tabindex="0" aria-pressed="false">\2</div></li>', t, flags=re.S)
-    return secure_html(t, connect=STATUS_FEED if path == "status/" else "")
+    return secure_html(t, connect=f"{CLOSED_FLAG} {STATUS_FEED}" if path == "status/" else CLOSED_FLAG)
 
 
 def llms_txt(base: str, entries: list[dict], files_url: str = "") -> str:
