@@ -11,6 +11,7 @@ import shutil
 SITE_NAME = "HTCdev Reborn"
 STATUS_FEED = "https://htcdev-reborn-status.kashccotton.workers.dev/"
 IA_SEARCH = "https://archive.org/search?query=htcdev-reborn"
+SITE_VERIFICATION = {"google-site-verification": "", "msvalidate.01": ""}
 OSDK = "devcenter/opensense-sdk/"
 BLE = OSDK + "bluetooth-smart/"
 LEG = OSDK + "legacy-apis/"
@@ -287,15 +288,39 @@ def fix_api_links(t: str, page: pathlib.Path, api: pathlib.Path, anchors: dict) 
     return re.sub(r'<a\b([^>]*?)\shref="([^"]*)"([^>]*)>', link, t)
 
 
-def enhance_api(root: pathlib.Path) -> None:
+def api_head(t: str, docs: str, base: str) -> str:
+    name = re.sub(r"^reference/|/package-summary$", "", docs[:-5])
+    fixed = {"index": ("HTC OpenSense API Reference", "HTC OpenSense SDK add-on API documentation."),
+             "packages": ("Packages in the HTC OpenSense API", "Every package in the HTC OpenSense SDK add-on APIs, with a link to its classes."),
+             "classes": ("Classes in the HTC OpenSense API", "Every class and interface in the HTC OpenSense SDK add-on APIs, listed by name.")}
+    if name in fixed:
+        title, desc = fixed[name]
+    else:
+        dotted = name.replace("/", ".")
+        title = f"{dotted} | HTC OpenSense API"
+        plain = lambda s: re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))).strip()
+        found = re.search(r"<h2>Class Overview</h2>(.*?)(?:</div>|<h2)", t, re.S)
+        about = plain(found[1]) if found else ""
+        kind = "package" if docs.endswith("package-summary.html") else "class"
+        desc = f"{dotted}: {about}" if about else f"Reference for the {dotted} {kind} in the HTC OpenSense SDK add-on APIs."
+        if len(desc) > 160:
+            desc = desc[:157].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
+    path = "api/addon-docs/" + re.sub(r"(?:index)?\.html$", "", docs)
+    t = re.sub(r"<title>.*?</title>", lambda _: f"<title>{html.escape(title)}</title>", t, count=1, flags=re.S)
+    t = re.sub(r'<meta name="description".*?<link rel="apple-touch-icon"[^>]*>', lambda _: preview_tags(title, desc, path, base), t, count=1, flags=re.S)
+    return t.replace("</head>", f'<link rel="canonical" href="{html.escape(base + path)}">\n</head>', 1) if base else t
+
+
+def enhance_api(root: pathlib.Path, base: str = "") -> list[str]:
     api = root / "api/addon-docs"
     if not api.exists():
-        return
+        return []
     names = []
     pages = {f: f.read_text(encoding="utf-8", errors="replace") for f in sorted(api.rglob("*.html"))}
     anchors = {f: {html.unescape(a) for a in re.findall(r'\b(?:id|name)="([^"]+)"', t)} for f, t in pages.items()}
     for f, t in pages.items():
-        t = fix_api_links(t, f, api, anchors)
+        docs = f.relative_to(api).as_posix()
+        t = api_head(fix_api_links(t, f, api, anchors), docs, base)
         t = t.replace("</head>", '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                       '<link rel="stylesheet" href="/assets/css/api.css">\n' + DARK_LINK.format("api-dark.css") + "</head>", 1)
         f.write_text(secure_html(t, inline_handlers=True), encoding="utf-8")
@@ -310,6 +335,8 @@ def enhance_api(root: pathlib.Path) -> None:
                                      "var full = document.location.pathname.replace(/([^\\/])$/, '$1.html').replace(/\\.html\\.html$/, '.html');", 1), encoding="utf-8")
     data = [{"id": i, "label": label, "link": link, "type": kind} for i, (label, link, kind) in enumerate(sorted(names))]
     (api / "reference/lists.js").write_text("var DATA = " + json.dumps(data) + ";\n", encoding="utf-8")
+    listed = (f.relative_to(root).as_posix() for f in pages)
+    return [p[:-5] for p in listed if p.startswith("api/addon-docs/reference/") and "/reference/android/" not in p]
 
 
 def patch_css(css: str) -> str:
@@ -375,11 +402,16 @@ def _head(path: str, base: str) -> str:
         out.append('<meta name="robots" content="noindex, follow">')
     data = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "inLanguage": "en",
             "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "description": PAGES[""][1]}}
+    if path == "":
+        out += [f'<meta name="{name}" content="{e(code)}">' for name, code in SITE_VERIFICATION.items() if code]
+        data = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "alternateName": "HTC Developer Archive",
+                "description": desc, "inLanguage": "en"}
     if base and path != "404.html":
         url = base + CANONICAL.get(path, path)
         out.append(f'<link rel="canonical" href="{e(url)}">')
         data["url"] = url
-        data["isPartOf"]["url"] = base
+        if path:
+            data["isPartOf"]["url"] = base
         parts = path.strip("/").split("/") if path else []
         trail = ["/".join(parts[:i]) + "/" for i in range(1, len(parts) + 1)]
         crumbs = [p for p in [""] + trail if p in PAGES]
@@ -387,6 +419,14 @@ def _head(path: str, base: str) -> str:
             data["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": "Home" if not p else PAGES[p][0], "item": base + p}
                 for i, p in enumerate(crumbs, 1)]}
+        if path == "devcenter/downloads/":
+            data["mainEntity"] = {
+                "@type": "Dataset", "name": "HTC Kernel Source Code Download Catalog", "url": url, "isAccessibleForFree": True,
+                "description": "Catalog of the kernel source code, framework files and ROM updates HTC published on HTCdev, with the device, carrier, "
+                               "region, kernel, Android version, size and software version for each release.",
+                "keywords": ["HTC", "Android", "kernel source code", "RUU"],
+                "creator": {"@type": "Organization", "name": SITE_NAME, "url": base},
+                "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": base + "assets/data/downloads.json"}}
     out.append('<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
     return "\n".join(out)
 
@@ -464,11 +504,12 @@ def enhance_html(t: str, path: str, base: str, root: pathlib.Path, files_url: st
         t = t.replace("</tr></thead>", '<th scope="col"><span class="rv-sr">Download</span></th>\n    </tr></thead>', 1)
         t = t.replace('<div id="downloads-results">', '<div id="downloads-results">\n<div id="rv-status" class="rv-sr" role="status" aria-live="polite"></div>', 1)
 
+        t = t.replace("<h2>Downloads</h2>", '<h2>Downloads</h2>\n<p class="rv-bydevice"><a href="/devcenter/downloads/devices/">Browse all files by device</a></p>', 1)
         if files_url:
             t = re.sub(r'href="(?:https?:)?//dl4\.htc\.com/', f'href="{files_url.rstrip("/")}/', t)
         else:
             t = re.sub(r'href="(?:https?:)?//dl4\.htc\.com/[^"]*"', f'href="{HTC_DOWNLOADS}"', t)
-            t = t.replace("<h2>Downloads</h2>", "<h2>Downloads</h2>\n" + DOWNLOAD_NOTICE, 1)
+            t = t.replace('<p class="rv-bydevice">', DOWNLOAD_NOTICE + '\n<p class="rv-bydevice">', 1)
     t = re.sub(r'(<div id="side_navigation_container"[^>]*>)', r'\1<button type="button" class="rv-section" aria-expanded="false">In this section</button>', t, count=1)
 
     t = t.replace('<ul id="homepage_marquee_nav"', '<ul id="homepage_marquee_nav" aria-label="Featured tools"')
@@ -508,6 +549,7 @@ def llms_txt(base: str, entries: list[dict], files_url: str = "") -> str:
 
 - [Download search]({u}devcenter/downloads/): Filter by device, carrier, region, Android version, type or keyword.
 - [Catalog data (JSON)]({u}assets/data/downloads.json): The full catalog as one JSON array, {len(entries):,} rows covering {files:,} unique files and {devices} devices.
+- [Files by device]({u}devcenter/downloads/devices/): One plain HTML page per device, with every file HTC listed for it.
 
 Prefer the JSON to the search page, which shows 15 rows at a time using JavaScript. Fields in each row:
 
@@ -552,7 +594,7 @@ def enhance_site(root: pathlib.Path, base_url: str = "", files_url: str = "") ->
     for f in THEME.iterdir():
         if f.is_file() and f.name != ".DS_Store":
             shutil.copyfile(f, root / THEME_FOLDERS.get(f.suffix, "") / (".htaccess" if f.name == "htaccess" else f.name))
-    enhance_api(root)
+    api_pages = enhance_api(root, base)
 
     for f in root.rglob("*.html"):
         rel = f.relative_to(root).as_posix()
@@ -581,7 +623,7 @@ def enhance_site(root: pathlib.Path, base_url: str = "", files_url: str = "") ->
     robots = "User-agent: *\nAllow: /\n"
     if base:
         robots += f"\nSitemap: {base}sitemap.xml\n"
-        urls = "\n".join(f"  <url><loc>{html.escape(base + p)}</loc></url>" for p in PAGES if p not in NOINDEX)
+        urls = "\n".join(f"  <url><loc>{html.escape(base + p)}</loc></url>" for p in [p for p in PAGES if p not in NOINDEX] + api_pages)
         (root / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + urls + "\n</urlset>\n", encoding="utf-8")

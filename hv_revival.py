@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from urllib.parse import quote
 
-from hv_enhance import IA_SEARCH, STATUS_FEED, enhance_site, page_path, preview_tags
+from hv_enhance import IA_SEARCH, PAGES, STATUS_FEED, enhance_site, page_path, preview_tags
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -600,6 +600,97 @@ def file_url(url: str, files_url: str = "") -> str:
     return url.replace("https://dl4.htc.com/", files_url.rstrip("/") + "/", 1) if files_url else url
 
 
+DEVICES = "devcenter/downloads/devices/"
+NOT_SAVED = re.compile(r"^(?:dream_9af60ed4|sapphire\.hep-357975db|kernel_hero_0078c992|heroc_ef05d31a|desirec_2\.6\.29_8a03cb9a"
+                       r"|incrediblec_cc1c2268|legend_13be9c9c|vivo-2\.6\.35-GB_MR|ocluhljapan-4\.4\.192-perf\+)(?:\.tar)?(?:\.(?:bz2|gz))?$")
+
+
+def distinct(rows: list[dict], key: str) -> list[str]:
+    parts = (p.strip() for r in rows for p in (r[key] or "").split(","))
+    return list(dict.fromkeys(p for p in parts if p and p != "N/A"))
+
+
+def device_name(device: str) -> str:
+    return device if device.startswith("HTC ") else "HTC " + device
+
+
+def device_slug(device: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", device.lower().replace("+", " plus ")).strip("-")
+
+
+def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "") -> int:
+    e = html.escape
+    devices = {}
+    for r in entries:
+        if r["device"] not in ("", "N/A"):
+            devices.setdefault(r["device"], {}).setdefault(r["filename"], []).append(r)
+    slugs = {d: device_slug(d) for d in devices}
+    if len(set(slugs.values())) != len(slugs) or "devices" in slugs.values():
+        raise ValueError("Two devices would share one page address")
+    version_key = lambda v: [int(n) for n in re.findall(r"\d+", v)]
+    notice = "" if files_url else (
+        '<div class="rv-box"><strong>Getting these files:</strong> We are <a href="/status/">uploading the saved files now</a>. Until that is finished, '
+        'get them from <a href="https://www.htcdev.com/devcenter/downloads">HTC\'s download page</a>, which HTC plans to close on December 31, 2026.</div>\n')
+
+    def save(path, title, body):
+        dest = root / path / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(render_static_page(title, body), encoding="utf-8")
+
+    for device, files in devices.items():
+        name = device_name(device)
+        rows = [r for group in files.values() for r in group]
+        android = sorted({v.lstrip("v") for v in distinct(rows, "android_version")}, key=version_key)
+        kernels = sorted(distinct(rows, "kernel"), key=version_key)
+        span = lambda v: v[0] if len(v) == 1 else f"{v[0]} to {v[-1]}"
+        count = f"{len(files)} file{'' if len(files) == 1 else 's'}"
+        facts = [f"Android {span(android)}"] if android else []
+        facts += [f"kernel {span(kernels)}"] if kernels else []
+        summary = f"{count} HTC listed for the {name}" + (f", covering {' and '.join(facts)}" if facts else "")
+        lines = []
+        for filename, group in files.items():
+            if "dl4.htc.com" not in group[0]["url"] and not files_url:
+                label = "HTC's catalog gives no file name"
+            elif files_url and not NOT_SAVED.match(filename):
+                label = f'<a href="{e(group[0]["url"])}">{e(filename)}</a>'
+            else:
+                label = e(filename)
+            if NOT_SAVED.match(filename):
+                label += '<br><strong>Not saved:</strong> already gone from HTC\'s server. <a href="/status/">Can you help?</a>'
+            cells = [("File", label)]
+            for heading, key in (("Kernel", "kernel"), ("Android", "android_version"), ("Size", "size_label"), ("Type", "type"),
+                                 ("Carrier", "carrier"), ("Region", "region"), ("Software version", "description")):
+                values = [v.lstrip("v") for v in distinct(group, key)] if key == "android_version" else distinct(group, key)
+                cells.append((heading, e(", ".join(values[:1] if key == "size_label" else values))))
+            lines.append("<tr>" + "".join(f'<td data-label="{h}">{v}</td>' for h, v in cells) + "</tr>")
+        head = "".join(f'<th scope="col">{h}</th>' for h in ("File", "Kernel", "Android", "Size", "Type", "Carrier", "Region", "Software version"))
+        path = f"devcenter/downloads/{slugs[device]}/"
+        PAGES[path] = (f"{name} Kernel Source Code and Downloads", summary + ". With carriers, regions and software versions.")
+        save(path, f"{e(name)} Kernel Source Code and Downloads", (
+            f'<p class="rv-crumbs"><a href="/devcenter/downloads/">File search</a> &rsaquo; <a href="/{DEVICES}">All devices</a> &rsaquo; {e(name)}</p>\n'
+            f"<p>{'This is' if len(files) == 1 else 'These are'} the {e(summary[2:] if len(files) == 1 else summary)}. Match the software version, carrier and region to your phone before you use a file.</p>\n"
+            f'{notice}<table class="rv-table rv-files">\n<tr>{head}</tr>\n' + "\n".join(lines) + "\n</table>\n"
+            "<h2 class=\"rv-group\">Related guides</h2>\n<ul>\n"
+            '<li><a href="/bootloader/building_kernels/">How to build an HTC kernel from source</a></li>\n'
+            '<li><a href="/bootloader/">Unlocking an HTC bootloader</a></li>\n'
+            '<li><a href="/community/">HTC drivers, S-OFF and unlock resources</a></li>\n'
+            '<li><a href="/assets/data/SHA256SUMS.txt">SHA-256 checksums for the saved files</a></li>\n</ul>'))
+
+    groups = {"HTC One": [], "HTC Desire": [], "HTC U series": [], "Other HTC devices": []}
+    for device in sorted(devices, key=lambda d: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", device_name(d).lower())]):
+        group = ("HTC One" if re.match(r"one\b", device, re.I) else "HTC Desire" if device.startswith("Desire")
+                 else "HTC U series" if re.match(r"HTC U", device) else "Other HTC devices")
+        n = len(devices[device])
+        groups[group].append(f'<li><a href="/devcenter/downloads/{slugs[device]}/">{e(device_name(device))}</a> ({n} file{"" if n == 1 else "s"})</li>')
+    PAGES[DEVICES] = ("HTC Kernel Source Code by Device", f"Kernel source code and other downloads for {len(devices)} HTC phones, tablets and devices, "
+                      "from the HTC Dream to the HTC U24 pro. Choose a device to see its files.")
+    save(DEVICES, "HTC Kernel Source Code by Device", (
+        '<p class="rv-crumbs"><a href="/devcenter/downloads/">File search</a> &rsaquo; All devices</p>\n'
+        f"<p>Choose one of {len(devices)} HTC devices to see every file HTC listed for it. The same file can appear under more than one device.</p>\n"
+        + "\n".join(f'<h2 class="rv-group">{g}</h2>\n<ul class="rv-devices">\n' + "\n".join(items) + "\n</ul>" for g, items in groups.items())))
+    return len(devices) + 1
+
+
 def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory_json: pathlib.Path | None, base_url: str = "", files_url: str = ""):
     final_root, revival_root = revival_root, revival_root.with_name(revival_root.name + ".building")
     if revival_root.exists():
@@ -660,6 +751,7 @@ def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory
         for r in entries:
             r["url"] = file_url(r["url"], files_url)
         data_dest.write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")
+        html_count += add_device_pages(revival_root, entries, files_url)
         print(f"[revival] Copied offline downloads index ({inventory_json.stat().st_size / 1024:.1f} KB)")
 
     data_dir = revival_root / "assets" / "data"

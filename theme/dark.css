@@ -46,6 +46,7 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus, [tabindex="0"]
 #main .rv-table { background: #222; }
 .rv-table, .rv-table th, .rv-table td, .rv-table tr { border-color: #454545 !important; }
 #main .rv-table th { background: #333; }
+.rv-files td:before { color: #a8a8a8; }
 
 img[src$="/android_device-02.png"] { content: url(/assets/img/dark-android-device.png); }
 img[src$="/Android_Header-02.png"] { content: url(/assets/img/dark-android-header.png); }
