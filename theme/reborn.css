@@ -20,6 +20,11 @@
 .rv-table { width:100%;border-collapse:collapse;margin:10px 0 22px 0;font-size:12px;background:#fff; }
 .rv-table th,.rv-table td { border:1px solid #d4d4d4;padding:8px 10px;text-align:left;vertical-align:top;color:#333;line-height:1.5; }
 .rv-table th { background:#efefef;color:#222;font-weight:bold; }
+.rv-drive { display:block;margin-top:2px;padding:4px 0;font-size:11px;line-height:16px;font-style:normal;text-align:center; }
+.rv-get { margin-top:8px;overflow:hidden; }
+.rv-get .white-button { float:left;text-decoration:none; }
+.rv-get .rv-drive { float:left;margin:4px 0 0 6px;padding:4px; }
+@media screen and (min-width: 701px) { #main table.downloads td.download_link { padding-top:8px;padding-bottom:4px; } }
 .rv-files { table-layout:fixed; }
 .rv-files td { overflow-wrap:anywhere;word-wrap:break-word; }
 .rv-files th:first-child { width:25%; }

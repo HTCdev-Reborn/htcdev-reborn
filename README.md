@@ -14,7 +14,7 @@ We have asked HTC to release an offline unlock service. Read the [open letter](h
 
 ## Status of the downloads
 
-Download buttons open HTC's own site for now. We are actively archiving every file in the catalog, but that work is not finished. If you need a file, save it from HTC now.
+Download buttons fetch the saved files straight from Google Drive. A second public copy is being uploaded to Internet Archive.
 
 ## What is in this repository
 

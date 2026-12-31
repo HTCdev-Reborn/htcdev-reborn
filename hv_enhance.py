@@ -230,10 +230,21 @@ LETTER_BANNER = ('<div class="rv-banner" role="region" aria-label="Open letter t
                  '<span>Help keep bootloader unlocking possible.</span> <span class="rv-banner-links"><a href="/open-letter/">Read our open letter to HTC</a> '
                  '<a href="/open-letter/#help">How you can help</a></span></div>')
 
-HTC_DOWNLOADS = "https://www.htcdev.com/devcenter/downloads"
+DRIVE_FOLDER = "https://drive.google.com/drive/folders/1EaFy0yD7K_uDqdJRWVfm-QhrJ6tB9mb_"
 DOWNLOAD_NOTICE = (
-    f'<p class="rv-notice"><strong>Downloads open HTC\'s own site for now.</strong> We saved the files HTC still offered and are <a href="/status/">uploading them now</a>. '
-    f'Until that is finished, the buttons take you to <a href="{HTC_DOWNLOADS}">HTC\'s download page</a>, which HTC plans to close on December 31, 2026. If you need a file, save it now.</p>\n')
+    f'<p class="rv-notice"><strong>These are our saved copies, not HTC\'s server.</strong> The green button downloads from Google. For files over 100 MB, Google first says it can\'t scan them for viruses. Click <strong>Download anyway</strong> to continue. '
+    f'You can <a href="/status/#checksums">check any file against its checksum</a>. If Google says a file has had too many downloads, '
+    f'try again in a day or look for it on <a href="{IA_SEARCH}" target="_blank" rel="noopener">Internet Archive</a>. '
+    f'You can also <a href="{DRIVE_FOLDER}" target="_blank" rel="noopener">open the whole folder in Google Drive</a>.</p>\n')
+
+
+def drive_links(name: str, drive_id: str, icon: bool = False) -> str:
+    e = html.escape
+    label = f"Download {e(name)}"
+    face = f'<img src="/assets/img/search/download.png" style="margin-top: 6px;" alt="{label}">' if icon else f'Download<span class="rv-sr"> {e(name)}</span>'
+    return (f'<a href="https://drive.google.com/uc?export=download&amp;id={drive_id}" class="white-button" target="_blank" rel="noopener" title="{label}"><span>{face}</span></a>'
+            f'<a href="https://drive.google.com/file/d/{drive_id}/view" class="rv-drive" target="_blank" rel="noopener" title="Open {e(name)} in Google Drive">Drive<span class="rv-sr">: {e(name)}</span></a>')
+
 
 SAFE_PACKAGE = r'''if(/^\/api\/(?!.*\.\.)[\w\/.\-]+(#[\w.()\-, ]*)?$/.test(packageUrl || '') && $("#api").length){'''
 
@@ -508,7 +519,15 @@ def enhance_html(t: str, path: str, base: str, root: pathlib.Path, files_url: st
         if files_url:
             t = re.sub(r'href="(?:https?:)?//dl4\.htc\.com/', f'href="{files_url.rstrip("/")}/', t)
         else:
-            t = re.sub(r'href="(?:https?:)?//dl4\.htc\.com/[^"]*"', f'href="{HTC_DOWNLOADS}"', t)
+            data = root / "assets/data/downloads.json"
+            saved = {r["filename"]: r["drive"] for r in json.loads(data.read_text(encoding="utf-8")) if r.get("drive")} if data.exists() else {}
+
+            def cell(m):
+                name = re.search(r'href="[^"]*/([^"/]+)"', m[0])
+                return (f'<td class="download_link">{drive_links(name[1], saved[name[1]], True)}</td>' if name and name[1] in saved
+                        else '<td class="download_link"><a href="/status/#needed">Not saved</a></td>')
+            t = re.sub(r"<!--<td class=\"download_link\">.*?-->", "", t, flags=re.S)
+            t = re.sub(r'<td class="download_link">.*?</td>', cell, t, flags=re.S)
             t = t.replace('<p class="rv-bydevice">', DOWNLOAD_NOTICE + '\n<p class="rv-bydevice">', 1)
     t = re.sub(r'(<div id="side_navigation_container"[^>]*>)', r'\1<button type="button" class="rv-section" aria-expanded="false">In this section</button>', t, count=1)
 
@@ -528,8 +547,10 @@ def llms_txt(base: str, entries: list[dict], files_url: str = "") -> str:
     listed = [p for p in PAGES if p not in NOINDEX]
     pick = lambda pre: [p for p in listed if p.startswith(pre)]
     where = (f"The `url` values point to this archive's copies on {files_url}, with HTC's original paths." if files_url else
-             "The `url` values point to HTC's own server (dl4.htc.com), not to this site. It sends any request that does not come "
-             "from htcdev.com to HTC's homepage, and may stop working after HTC closes the service. Archiving of all these files is in progress.")
+             "To download a file, take its `drive` value and open `https://drive.google.com/uc?export=download&id=DRIVE_ID`. "
+             "No sign-in is needed. For files over 100 MB, Google first returns a page saying it cannot scan the file for viruses, with a form to confirm the download. Rows without `drive` are files HTC's server no longer had. If Google says a file has had too many downloads, "
+             "try again a day later or look for it on Internet Archive. The `url` values are HTC's original addresses, kept as a record. "
+             f"SHA-256 checksums are in {u}assets/data/SHA256SUMS.txt.")
     return f"""# {SITE_NAME}
 
 > Unofficial, read-only community archive of htcdev.com, HTC's developer site, which HTC scheduled to close on December 31, 2026. It preserves HTC's bootloader unlock guides, OpenSense SDK documentation, Android resources and the Download Center catalog of kernel source code.
@@ -558,7 +579,9 @@ Prefer the JSON to the search page, which shows 15 rows at a time using JavaScri
 - `kernel`, `android_version`: for example `3.10.49` and `v6.0`
 - `description`: usually the software version number
 - `size_label`: size as HTC displayed it. `size_bytes_est` is an estimate and may be null
-- `filename`, `url`: the file name and its address
+- `filename`, `url`: the file name and HTC's address for it
+- `drive`: the ID of this archive's copy on Google Drive
+- `saved_as`: the real file name, where HTC's catalog had it wrong
 
 {where}
 

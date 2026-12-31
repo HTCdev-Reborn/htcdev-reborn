@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from urllib.parse import quote
 
-from hv_enhance import IA_SEARCH, PAGES, STATUS_FEED, enhance_site, page_path, preview_tags
+from hv_enhance import DOWNLOAD_NOTICE, IA_SEARCH, PAGES, STATUS_FEED, drive_links, enhance_site, page_path, preview_tags
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -269,7 +269,7 @@ HOW_IT_WORKS_PAGE_HTML = render_static_page(
     <ul>
       <li><strong>Complete Download Center index:</strong> The <a href="/devcenter/downloads">Downloads</a> page loads a local JSON index of <strong>3,974 entries</strong> (covering <strong>1,702 unique files</strong> across 155 HTC devices) scraped from HTCdev's Download Center, preserving original filenames, device names, carriers, regions, kernel versions, Android versions, and sizes.</li>
       <li><strong>Filtering &amp; search:</strong> Selecting Device, Carrier, Region, Android Version, or typing in the Filter box searches the local index directly in your browser without requiring a backend database.</li>
-      <li><strong>Where the downloads go:</strong> For now, the download buttons open HTC's own site. We are actively archiving every file in the catalog, and that work is still in progress.</li>
+      <li><strong>Where the downloads come from:</strong> The download buttons fetch our saved copies straight from Google Drive, with no account needed. A second public copy is being uploaded to Internet Archive. See the <a href="/status/">archive status</a>.</li>
       <li><strong>File verification:</strong> Archived binary copies are downloaded with HTTP-Range resume, checked against HTML error redirects, and hashed with <strong>SHA-256</strong> checksums recorded in a verification manifest.</li>
       <li><strong>Missing or dead links:</strong> A small number of legacy HTCdev entries already returned HTTP 404 on HTC's servers prior to archiving. Missing files are logged honestly rather than replaced with unverified substitutes.</li>
     </ul>
@@ -436,7 +436,7 @@ PRIVACY_PAGE_HTML = render_static_page(
     <p>When you search or filter the <a href="/devcenter/downloads">Downloads</a> catalog or test a device identifier token format on the <a href="/bootloader/unlock-instructions/page-2">Bootloader Unlock Instructions</a> page, all processing happens 100% locally inside your web browser. Nothing you type or paste is transmitted to any server.</p>
 
     <h3>4. External Links &amp; Hosting Logs</h3>
-    <p>If you click an external link (such as a file host, Android Developer Tools, or XDA Forums), that destination's own privacy policy applies. If this static archive is hosted on a public web server, standard server access logs (such as IP address and requested path) may be recorded temporarily by the host strictly for uptime and abuse prevention.</p>
+    <p>File downloads come straight from Google Drive, so Google receives your IP address and its own privacy policy applies. If you click an external link (such as Internet Archive, Android Developer Tools, or XDA Forums), that destination's own privacy policy applies. If this static archive is hosted on a public web server, standard server access logs (such as IP address and requested path) may be recorded temporarily by the host strictly for uptime and abuse prevention.</p>
     """
 )
 
@@ -444,21 +444,21 @@ STATUS_PAGE_HTML = render_static_page(
     "Archive Status",
     f"""
     <div id="rv-status-page" class="st" data-feed="{STATUS_FEED}">
-    <p class="st-intro">We saved the files HTC still offered in its Download Center. Now we are uploading them to places where they can stay after HTC closes htcdev.com on December 31, 2026. This page shows how far along that is.</p>
+    <p class="st-intro">We saved the files HTC still offered in its Download Center. You can download them here from Google Drive, and we are adding a second public copy to Internet Archive. This page shows how far along that is.</p>
     <p class="st-updated"><span class="st-light" id="st-light"></span><span id="st-updated">Loading live progress&hellip;</span></p>
     <noscript><p class="rv-notice">Live progress needs JavaScript. You can also see the uploaded files directly on <a href="{IA_SEARCH}" target="_blank" rel="noopener">Internet Archive</a>.</p></noscript>
 
     <div class="st-pair">
       <div class="st-half">
         <h2>Internet Archive</h2>
-        <p>The public copy. Anyone can download from it.</p>
+        <p>A second public copy, with torrents.</p>
         <p class="st-percent" id="st-ia-percent">&ndash;</p>
         <div class="st-bar st-big"><div id="st-ia-bar"></div></div>
         <dl id="st-ia-facts"></dl>
       </div>
       <div class="st-half st-second">
         <h2>Google Drive</h2>
-        <p>A private backup, in case the public copy is ever lost.</p>
+        <p>The main copy. This site's <a href="/devcenter/downloads/">download buttons</a> use it.</p>
         <p class="st-percent" id="st-drive-percent">&ndash;</p>
         <div class="st-bar st-big"><div id="st-drive-bar"></div></div>
         <dl id="st-drive-facts"></dl>
@@ -482,7 +482,7 @@ STATUS_PAGE_HTML = render_static_page(
       <li><strong>Website:</strong> HTC's public pages are saved, plus 195 older files found through the Wayback Machine. They are on <a href="https://archive.org/details/htcdev-reborn-site-and-catalog-2026" target="_blank" rel="noopener">Internet Archive</a>.</li>
     </ul>
 
-    <h2>Files we still need</h2>
+    <h2 id="needed">Files we still need</h2>
     <p>HTC's server no longer has these kernel sources. If you have a copy of any of them, please <a href="https://github.com/HTCdev-Reborn/htcdev-reborn/issues" target="_blank" rel="noopener">tell us on GitHub</a>.</p>
     <ul>
       <li><strong>Dream:</strong> dream_9af60ed4.tar.bz2</li>
@@ -497,7 +497,7 @@ STATUS_PAGE_HTML = render_static_page(
     </ul>
     <p>Four more catalog entries never named a file, so we can't tell for certain what they were.</p>
 
-    <h2>Check your files</h2>
+    <h2 id="checksums">Check your files</h2>
     <p>These lists hold the SHA-256 checksum of every saved file, so you can confirm that a copy is complete and unchanged.</p>
     <ul>
       <li><a href="/assets/data/SHA256SUMS.txt">Download Center checksums</a> (1,688 files)</li>
@@ -601,6 +601,14 @@ def file_url(url: str, files_url: str = "") -> str:
 
 
 DEVICES = "devcenter/downloads/devices/"
+REAL_NAMES = {
+    "3.4.10-gd597c14": "dlxpul-3.4.10-gd597c14.zip",
+    "hptg-1.1.772529": "hptg-1.1.772529.zip",
+    "a52_dtul-3.10.49-gccc14c2.zip": "a52dtul-3.10.49-gccc14c2.zip",
+    "ga_gb_mr-2.6.35-064c30e.tar.gz": "saga_gb_mr-2.6.35-064c30e.tar.gz",
+    "primou-ics-2.0.16-d5b834a.tar.gz": "primou-ics-3.0.16-d5b834a.tar.gz",
+    "legal_htc-desire-gingerbread-2.3-update-kernel-source-code": "HTC_Desire_Android_2.3_Upgrade.zip",
+}
 NOT_SAVED = re.compile(r"^(?:dream_9af60ed4|sapphire\.hep-357975db|kernel_hero_0078c992|heroc_ef05d31a|desirec_2\.6\.29_8a03cb9a"
                        r"|incrediblec_cc1c2268|legend_13be9c9c|vivo-2\.6\.35-GB_MR|ocluhljapan-4\.4\.192-perf\+)(?:\.tar)?(?:\.(?:bz2|gz))?$")
 
@@ -628,9 +636,7 @@ def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "
     if len(set(slugs.values())) != len(slugs) or "devices" in slugs.values():
         raise ValueError("Two devices would share one page address")
     version_key = lambda v: [int(n) for n in re.findall(r"\d+", v)]
-    notice = "" if files_url else (
-        '<div class="rv-box"><strong>Getting these files:</strong> We are <a href="/status/">uploading the saved files now</a>. Until that is finished, '
-        'get them from <a href="https://www.htcdev.com/devcenter/downloads">HTC\'s download page</a>, which HTC plans to close on December 31, 2026.</div>\n')
+    notice = "" if files_url else DOWNLOAD_NOTICE.replace("The green button downloads", "Each Download button gets the file").replace('<p class="rv-notice">', '<div class="rv-box">').replace("</p>", "</div>")
 
     def save(path, title, body):
         dest = root / path / "index.html"
@@ -649,14 +655,18 @@ def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "
         summary = f"{count} HTC listed for the {name}" + (f", covering {' and '.join(facts)}" if facts else "")
         lines = []
         for filename, group in files.items():
-            if "dl4.htc.com" not in group[0]["url"] and not files_url:
+            drive = group[0].get("drive")
+            if drive:
+                real = group[0].get("saved_as", filename)
+                label = f'{e(real)}<div class="rv-get">{drive_links(real, drive)}</div>'
+            elif "dl4.htc.com" not in group[0]["url"] and not files_url:
                 label = "HTC's catalog gives no file name"
             elif files_url and not NOT_SAVED.match(filename):
                 label = f'<a href="{e(group[0]["url"])}">{e(filename)}</a>'
             else:
                 label = e(filename)
             if NOT_SAVED.match(filename):
-                label += '<br><strong>Not saved:</strong> already gone from HTC\'s server. <a href="/status/">Can you help?</a>'
+                label += '<br><strong>Not saved:</strong> already gone from HTC\'s server. <a href="/status/#needed">Can you help?</a>'
             cells = [("File", label)]
             for heading, key in (("Kernel", "kernel"), ("Android", "android_version"), ("Size", "size_label"), ("Type", "type"),
                                  ("Carrier", "carrier"), ("Region", "region"), ("Software version", "description")):
@@ -748,8 +758,15 @@ def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory
             rank = {key: i for i, key in enumerate(json.loads(order_json.read_text(encoding="utf-8")))}
             entries.sort(key=lambda r: rank.get(entry_key(r), len(rank)))
         entries.sort(key=lambda r: not r["device"])
+        drive_json = inventory_json.with_name("drive_files.json")
+        drive = json.loads(drive_json.read_text(encoding="utf-8")) if drive_json.exists() and not files_url else {}
         for r in entries:
             r["url"] = file_url(r["url"], files_url)
+            real = REAL_NAMES.get(r["filename"], r["filename"])
+            if real in drive:
+                r["drive"] = drive[real]
+                if real != r["filename"]:
+                    r["saved_as"] = real
         data_dest.write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")
         html_count += add_device_pages(revival_root, entries, files_url)
         print(f"[revival] Copied offline downloads index ({inventory_json.stat().st_size / 1024:.1f} KB)")

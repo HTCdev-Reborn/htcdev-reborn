@@ -15,10 +15,15 @@
   }
 
   function fileLink(r) {
-    var onHtc = /^https:\/\/dl4\.htc\.com\//.test(r.url) || !/^https:\/\//.test(r.url);
-    var label = (onHtc ? 'Find on htcdev.com: ' : 'Download ') + r.filename;
-    return '<a href="' + esc(onHtc ? 'https://www.htcdev.com/devcenter/downloads' : r.url) + '" target="_blank" rel="noopener" class="white-button" title="' + esc(label) + '">'
-      + '<span><img src="/assets/img/search/download.png" style="margin-top: 6px;" alt="' + esc(label) + '" /></span></a>';
+    var name = esc(r.saved_as || r.filename);
+    if (r.drive) {
+      return '<a href="https://drive.google.com/uc?export=download&amp;id=' + esc(r.drive) + '" class="white-button" target="_blank" rel="noopener" title="Download ' + name + '">'
+        + '<span><img src="/assets/img/search/download.png" style="margin-top: 6px;" alt="Download ' + name + '" /></span></a>'
+        + '<a href="https://drive.google.com/file/d/' + esc(r.drive) + '/view" class="rv-drive" target="_blank" rel="noopener" title="Open ' + name + ' in Google Drive">Drive<span class="rv-sr">: ' + name + '</span></a>';
+    }
+    if (/^https?:\/\/(dl4\.htc|htcdev)\.com\//.test(r.url)) return '<a href="/status/#needed">Not saved<span class="rv-sr">: ' + name + '</span></a>';
+    return '<a href="' + esc(r.url) + '" class="white-button" title="Download ' + name + '">'
+      + '<span><img src="/assets/img/search/download.png" style="margin-top: 6px;" alt="Download ' + name + '" /></span></a>';
   }
 
   function trimStr(s) {
@@ -167,7 +172,7 @@
       if (ksc === 'Other' && /^(CRC|MR|QMR)/i.test(t)) continue;
       if (ksc === 'Kernel Source Code' && /^(RUU|Stock UI|Framework)/i.test(t)) continue;
       if (kw) {
-        hay = (r.device + ' ' + r.carrier + ' ' + r.region + ' ' + t + ' ' + r.kernel + ' ' + r.description + ' ' + r.filename).toLowerCase();
+        hay = (r.device + ' ' + r.carrier + ' ' + r.region + ' ' + t + ' ' + r.kernel + ' ' + r.description + ' ' + r.filename + ' ' + (r.saved_as || '')).toLowerCase();
         if (hay.indexOf(kw) === -1) continue;
       }
       filtered.push(r);
