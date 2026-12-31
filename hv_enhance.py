@@ -11,7 +11,7 @@ import shutil
 SITE_NAME = "HTCdev Reborn"
 STATUS_FEED = "https://htcdev-reborn-status.kashccotton.workers.dev/"
 IA_SEARCH = "https://archive.org/search?query=htcdev-reborn"
-SITE_VERIFICATION = {"google-site-verification": "", "msvalidate.01": ""}
+SITE_VERIFICATION = {"google-site-verification": "mPP41fR0dl71wG2KoKNNR8BN9KoxFY9ZCNEyTinYhgI", "msvalidate.01": ""}
 OSDK = "devcenter/opensense-sdk/"
 BLE = OSDK + "bluetooth-smart/"
 LEG = OSDK + "legacy-apis/"
