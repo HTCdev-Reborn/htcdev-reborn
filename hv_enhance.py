@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import base64
+import datetime
 import hashlib
 import html
 import json
@@ -66,6 +67,7 @@ PAGES = {
     "about/": ("About HTCdev", "HTC's original description of the HTCdev program and what it offered developers."),
     "open-letter/": ("An Open Letter to HTC About Bootloader Unlocking", "A public request to HTC: release an offline bootloader unlock service before HTCdev closes on December 31, 2026."),
     "community/": ("HTC Drivers, S-OFF and Unlock Resources", "HTC USB drivers, ADB and fastboot tools, and community S-OFF and unlock methods by device."),
+    "questions/": ("HTCdev Shutdown: Questions and Answers", "Is HTCdev shut down? Where to download HTC kernel source code, and whether you can still unlock an HTC bootloader without HTC's server."),
     "how-it-works/": ("How HTCdev Reborn Works", "What this unofficial archive preserves, how its download catalog works, and why it cannot sign unlock codes."),
     "status/": ("Archive Status and Upload Log", "Live progress of the HTCdev Reborn file archive: what is uploaded to Internet Archive, what is left, and the latest files."),
     "legal/terms/": ("Terms and Non-Affiliation Disclaimer", "HTCdev Reborn is an independent archive and is not affiliated with HTC Corporation. Read the terms of use."),
@@ -76,7 +78,38 @@ PAGES = {
     "404.html": ("Page Not Found", "This page is not in the HTCdev Reborn archive."),
     "myapp/": ("HTCdev Reborn: Unofficial HTC Developer Archive", "Unofficial community archive of htcdev.com."),
 }
+DEVICE_DATA = {}
 CANONICAL = {"myapp/": "", "register/bootloader/": "register/"}
+QUESTIONS = [
+    ("Is HTCdev shut down?",
+     'HTC scheduled HTCdev (htcdev.com), its developer site, to close on December 31, 2026. HTCdev Reborn is an unofficial archive that keeps its guides, SDK documentation and downloads available. '
+     'It is not run by or affiliated with HTC.'),
+    ("Where can I download HTC kernel source code now?",
+     'From the <a href="/devcenter/downloads/devices/">list of HTC devices</a> on this site. Choose a phone to see its kernel source files, with carriers, regions, Android versions, software versions and SHA-256 checksums. '
+     'You can also <a href="/devcenter/downloads/">search every file</a>. Downloads are free and need no account.'),
+    ("Can I still unlock an HTC bootloader after HTCdev closes?",
+     'Yes, if you already have the Unlock_code.bin file HTC emailed you for that exact phone. Follow the <a href="/bootloader/unlock-instructions/page-4/">flashing instructions</a>. '
+     'Without that file, HTC\'s official method no longer works once its server is offline. Some models have <a href="/community/">third-party S-OFF and unlock methods</a>, which depend on the model and firmware.'),
+    ("Can HTCdev Reborn create an Unlock_code.bin file?",
+     'No. Only HTC\'s server can create that file, because it signs each one with a private key HTC has never released. Be careful of anyone who claims to sell official HTC unlock codes. '
+     'We have <a href="/open-letter/">asked HTC to release an offline unlock tool</a>.'),
+    ("Will an Unlock_code.bin file from one phone work on another?",
+     "No. Each file is made for one phone, from that phone's own identifier token. Never post your token or Unlock_code.bin publicly."),
+    ("How much of HTC's download catalog was saved?",
+     'We saved 1,689 of the 1,702 files in the catalog. HTC\'s server no longer had nine kernel source packages, and four catalog entries never named a file. '
+     'The <a href="/status/#needed">missing files are listed here</a>, in case you have a copy.'),
+    ("Does the archive include RUUs or stock ROMs?",
+     'Only a few. HTC\'s developer catalog was almost entirely kernel source code, which is used to build a kernel and is not a ready-to-flash ROM. '
+     'Files marked RUU, Stock UI or Framework can be found with the <a href="/devcenter/downloads/">file search</a>.'),
+    ("How do I know a download is complete and unchanged?",
+     "Compare its SHA-256 checksum with the one shown under the file on its device page. Each device page has the command for Windows, Mac and Linux."),
+    ("Is the HTC OpenSense SDK documentation still available?",
+     'Yes. The archive has the <a href="/devcenter/opensense-sdk/">OpenSense SDK guides</a> and the <a href="/devcenter/opensense-sdk/legacy-apis/api-reference/">API reference</a>. '
+     'Some reference pages, including Media Link HD and DLNA, were already gone from HTC\'s server.'),
+    ("Who runs HTCdev Reborn?",
+     'Kash Cotton runs it as an unofficial community project. The <a href="https://github.com/HTCdev-Reborn">code is on GitHub</a>. Original HTC content belongs to HTC or its licensors.'),
+]
+
 REDIRECTS = {
     "bootloader/disclaimer": "bootloader/",
     "bootloader/legal-acceptance": "bootloader/",
@@ -431,6 +464,16 @@ def _head(path: str, base: str) -> str:
             data["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": "Home" if not p else PAGES[p][0], "item": base + p}
                 for i, p in enumerate(crumbs, 1)]}
+        if path == "questions/":
+            data["@type"] = "FAQPage"
+            data["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {
+                "@type": "Answer", "text": a.replace('href="/', f'href="{base}')}} for q, a in QUESTIONS]
+        if path in DEVICE_DATA:
+            data["mainEntity"] = {
+                "@type": "Dataset", "name": title, "description": desc, "url": url, "isAccessibleForFree": True, "keywords": DEVICE_DATA[path],
+                "creator": {"@type": "Organization", "name": SITE_NAME, "url": base},
+                "isPartOf": {"@type": "Dataset", "name": "HTC Kernel Source Code Download Catalog", "url": base + "devcenter/downloads/",
+                             "description": PAGES["devcenter/downloads/"][1]}}
         if path == "devcenter/downloads/":
             data["mainEntity"] = {
                 "@type": "Dataset", "name": "HTC Kernel Source Code Download Catalog", "url": url, "isAccessibleForFree": True,
@@ -552,6 +595,7 @@ def llms_txt(base: str, entries: list[dict], files_url: str = "") -> str:
              "No sign-in is needed. For files over 100 MB, Google first returns a page saying it cannot scan the file for viruses, with a form to confirm the download. Rows without `drive` are files HTC's server no longer had. If Google says a file has had too many downloads, "
              "try again a day later or look for it on Internet Archive. The `url` values are HTC's original addresses, kept as a record. "
              f"SHA-256 checksums are in {u}assets/data/SHA256SUMS.txt.")
+    questions = "\n".join(f"- **{q}** " + html.unescape(re.sub(r"<[^>]+>", "", a)) for q, a in QUESTIONS)
     return f"""# {SITE_NAME}
 
 > Unofficial, read-only community archive of htcdev.com, HTC's developer site, which HTC scheduled to close on December 31, 2026. It preserves HTC's bootloader unlock guides, OpenSense SDK documentation, Android resources and the Download Center catalog of kernel source code.
@@ -567,13 +611,17 @@ def llms_txt(base: str, entries: list[dict], files_url: str = "") -> str:
 - HTC pages are kept as published. Some instructions, external links and version numbers are out of date.
 - There are no accounts, ads, analytics or trackers.
 
+## Common questions
+
+{questions}
+
 ## Download catalog
 
 - [Download search]({u}devcenter/downloads/): Filter by device, carrier, region, Android version, type or keyword.
 - [Catalog data (JSON)]({u}assets/data/downloads.json): The full catalog as one JSON array, {len(entries):,} rows covering {files:,} unique files and {devices} devices.
-- [Files by device]({u}devcenter/downloads/devices/): One plain HTML page per device, with every file HTC listed for it.
+- [Files by device]({u}devcenter/downloads/devices/): One plain HTML page per device, with every file HTC listed for it. Addresses follow the device name, for example {u}devcenter/downloads/one-m8/ or {u}devcenter/downloads/desire-hd/. Start here for a question about one phone.
 
-Prefer the JSON to the search page, which shows 15 rows at a time using JavaScript. Fields in each row:
+For the full catalog, prefer the JSON (about 2 MB) to the search page, which shows 15 rows at a time using JavaScript. Fields in each row:
 
 - `device`, `carrier`, `region`: may be empty or hold several values separated by commas
 - `type`: HTC's release label, such as CRC, MR, RUU or Framework Support Files
@@ -602,12 +650,29 @@ Prefer the JSON to the search page, which shows 15 rows at a time using JavaScri
 
 ## About this archive
 
-{links(["how-it-works/", "status/", "open-letter/", "community/", "legal/terms/", "legal/privacy/"])}
+{links(["questions/", "how-it-works/", "status/", "open-letter/", "community/", "legal/terms/", "legal/privacy/"])}
 
 ## Optional
 
 {links(["devcenter/", "about/", "events/", "terms/"])}
 """
+
+
+def page_dates(root: pathlib.Path, paths: list[str]) -> dict[str, str]:
+    record = pathlib.Path(__file__).resolve().parent / "archive/inventory/page_dates.json"
+    old = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
+    new = {}
+    for path in paths:
+        f = root / (path + "index.html" if not path or path.endswith("/") else path + ".html")
+        t = f.read_text(encoding="utf-8")
+        start, end = t.find('id="main"'), t.find('id="footer_container"')
+        body = t[start:end] if 0 <= start < end else t[t.find("<body"):]
+        text = re.sub(r"\s+", " ", re.sub(r"<script\b.*?</script>|<[^>]+>", " ", body, flags=re.S))
+        digest = hashlib.sha256(text.encode()).hexdigest()[:16]
+        new[path] = old[path] if old.get(path, [""])[0] == digest else [digest, datetime.date.today().isoformat()]
+        f.write_text(re.sub(r'(<script type="application/ld\+json">.*?"inLanguage": "en")', rf'\1, "dateModified": "{new[path][1]}"', t, count=1, flags=re.S), encoding="utf-8")
+    record.write_text(json.dumps(new, indent=0) + "\n", encoding="utf-8")
+    return {path: day for path, (_, day) in new.items()}
 
 
 def enhance_site(root: pathlib.Path, base_url: str = "", files_url: str = "") -> None:
@@ -649,7 +714,8 @@ def enhance_site(root: pathlib.Path, base_url: str = "", files_url: str = "") ->
     robots = "User-agent: *\nAllow: /\n"
     if base:
         robots += f"\nSitemap: {base}sitemap.xml\n"
-        urls = "\n".join(f"  <url><loc>{html.escape(base + p)}</loc></url>" for p in [p for p in PAGES if p not in NOINDEX] + api_pages)
+        dates = page_dates(root, [p for p in PAGES if p not in NOINDEX] + api_pages)
+        urls = "\n".join(f"  <url><loc>{html.escape(base + p)}</loc><lastmod>{day}</lastmod></url>" for p, day in dates.items())
         (root / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + urls + "\n</urlset>\n", encoding="utf-8")

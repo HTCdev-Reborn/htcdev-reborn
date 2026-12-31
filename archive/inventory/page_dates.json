@@ -1,0 +1,1482 @@
+{
+"": [
+"74c6231c611221a5",
+"2026-12-31"
+],
+"devcenter/": [
+"7ef4040529e86f33",
+"2026-12-31"
+],
+"devcenter/downloads/": [
+"ba71f7ddcc69a2e6",
+"2026-12-31"
+],
+"bootloader/": [
+"ea473063ba6bb81c",
+"2026-12-31"
+],
+"bootloader/unlock-instructions/": [
+"cee95de687e93b6f",
+"2026-12-31"
+],
+"bootloader/unlock-instructions/page-2/": [
+"a578e40be01c15f2",
+"2026-12-31"
+],
+"bootloader/unlock-instructions/page-3/": [
+"a578e40be01c15f2",
+"2026-12-31"
+],
+"bootloader/unlock-instructions/page-4/": [
+"35ccdadb871cd9e8",
+"2026-12-31"
+],
+"bootloader/faq/": [
+"f7b193bd7e6ddf01",
+"2026-12-31"
+],
+"bootloader/preview_unlock_process/": [
+"ab0df651bdba3fdd",
+"2026-12-31"
+],
+"bootloader/about_unlock_process/": [
+"7a5546d4daa0683a",
+"2026-12-31"
+],
+"bootloader/rom_flashing_guide/": [
+"68bd1b682535c6e1",
+"2026-12-31"
+],
+"bootloader/building_kernels/": [
+"91300ad940e920a4",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/": [
+"b87478357f498c52",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/opensense-overview/": [
+"b87478357f498c52",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/htc-dual-lens-api/": [
+"1e3b0892cf533462",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/htc-dual-lens-api/sdk-overview-sample-code/": [
+"de644ab1e2c7a445",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/bluetooth-smart/": [
+"d436d76510c9630c",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/bluetooth-smart/htc-fetch/": [
+"8ed2b516bd926924",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/bluetooth-smart/htc-ble-api-and-4.3/": [
+"3509df64776f8e04",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/bluetooth-smart/ble-additional-samples/": [
+"2005385080479adb",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/bluetooth-smart/ble-faq/": [
+"f8bb1a5c03f1bd44",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/": [
+"6b1b51479d993b74",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/htc-ir-api/": [
+"9e224f343db88a63",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/stereoscopic-3d/": [
+"4ec05149ef853315",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/tablet-pen/": [
+"6a4610becc04d12f",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/lock-screen/": [
+"8ad75ab5014c859f",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/common-controls/": [
+"76b295c2fb9eb116",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/sound-enhancer/": [
+"06ffed8d54c521ac",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/media-link-hd/": [
+"b07ac194bd03e47d",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/video-call/": [
+"97c82867f7200783",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/api-reference/": [
+"de28e44ae8e704bb",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/legacy-apis/release-notes/": [
+"8045cdff94ee5143",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/android-quickguides/": [
+"69f8d197346131d7",
+"2026-12-31"
+],
+"devcenter/opensense-sdk/mdm/": [
+"81a5be3b52b03a30",
+"2026-12-31"
+],
+"resources/": [
+"0034ca741532a131",
+"2026-12-31"
+],
+"resources/android-basics/": [
+"06c48bdb7fa3c1da",
+"2026-12-31"
+],
+"resources/android-links/": [
+"12581933e969e5e8",
+"2026-12-31"
+],
+"resources/links/": [
+"e62a110b92f5e145",
+"2026-12-31"
+],
+"resources/windows-phone/": [
+"37cafad61525802d",
+"2026-12-31"
+],
+"resources/market-your-app/": [
+"41e12f59c09a0b4b",
+"2026-12-31"
+],
+"resources/faq/": [
+"8e76c36e2fb534c9",
+"2026-12-31"
+],
+"resources/affiliates/": [
+"079a7132239c8e55",
+"2026-12-31"
+],
+"events/": [
+"223b3fffd23021ea",
+"2026-12-31"
+],
+"about/": [
+"042534c23e9d4dc2",
+"2026-12-31"
+],
+"open-letter/": [
+"44b447c76a6e9b15",
+"2026-12-31"
+],
+"community/": [
+"2394e4fe79bb5e41",
+"2026-12-31"
+],
+"questions/": [
+"c465e4efc2eef7d3",
+"2026-12-31"
+],
+"how-it-works/": [
+"f438c18e55ae5c07",
+"2026-12-31"
+],
+"status/": [
+"735b2e0db0632ec2",
+"2026-12-31"
+],
+"legal/terms/": [
+"c7e9402ba79f1000",
+"2026-12-31"
+],
+"legal/privacy/": [
+"7de19ecb61b80a01",
+"2026-12-31"
+],
+"terms/": [
+"44a5d280d1d77f93",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u24-pro/": [
+"6b007cc0d84223e5",
+"2026-12-31"
+],
+"devcenter/downloads/x2-ht/": [
+"1c6e77dc2a5f86f7",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u23-pro/": [
+"aaad1c7948c1daa7",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u23/": [
+"d8b0f66cc7c21a8d",
+"2026-12-31"
+],
+"devcenter/downloads/desire-22-pro/": [
+"c2e6e60fd02945e8",
+"2026-12-31"
+],
+"devcenter/downloads/desire-20-pro/": [
+"6b5ac439a7a126a8",
+"2026-12-31"
+],
+"devcenter/downloads/desire-20-plus/": [
+"01cce0f51c2240a3",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u20-5g/": [
+"a191f74b99db6ed6",
+"2026-12-31"
+],
+"devcenter/downloads/desire-21-pro-5g/": [
+"92bbfa0b048b5921",
+"2026-12-31"
+],
+"devcenter/downloads/htc-exodus/": [
+"d4c4b7f07b3782d4",
+"2026-12-31"
+],
+"devcenter/downloads/htc-5g-hub/": [
+"164b9753019108c0",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u12-plus/": [
+"20507f7d794b5700",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u11/": [
+"dc34dd93912a601e",
+"2026-12-31"
+],
+"devcenter/downloads/vive-focus-plus/": [
+"6d8865296ac94af3",
+"2026-12-31"
+],
+"devcenter/downloads/vive-focus/": [
+"1b9ae42d0865f612",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u11-eyes/": [
+"9f3e0c739a723f03",
+"2026-12-31"
+],
+"devcenter/downloads/desire-10-pro/": [
+"f1f3ca929315683f",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u-ultra/": [
+"ae50f1e0c64350e4",
+"2026-12-31"
+],
+"devcenter/downloads/desire-830-dual-sim/": [
+"5c07dab4670bb3ea",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u11-plus/": [
+"fd77510a85724446",
+"2026-12-31"
+],
+"devcenter/downloads/htc-10/": [
+"72cccaa5177e1a35",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u11-life/": [
+"7b7998f14888c2fc",
+"2026-12-31"
+],
+"devcenter/downloads/one-a9/": [
+"80db11cb953844b4",
+"2026-12-31"
+],
+"devcenter/downloads/desire-526/": [
+"88c7cbe5ccbcf09c",
+"2026-12-31"
+],
+"devcenter/downloads/desire-10/": [
+"d3fc468d888218d0",
+"2026-12-31"
+],
+"devcenter/downloads/desire-626s/": [
+"ffa15e62ab981c26",
+"2026-12-31"
+],
+"devcenter/downloads/htc-u-play/": [
+"50e77ff5bddf9951",
+"2026-12-31"
+],
+"devcenter/downloads/one-m9/": [
+"924f66290cc6579e",
+"2026-12-31"
+],
+"devcenter/downloads/butterfly-3/": [
+"95e6f3032fe1135f",
+"2026-12-31"
+],
+"devcenter/downloads/desire-530/": [
+"17ccfddd05c672e8",
+"2026-12-31"
+],
+"devcenter/downloads/one-m8/": [
+"bb25e97cb59feacf",
+"2026-12-31"
+],
+"devcenter/downloads/desire-510/": [
+"038635af017d30b0",
+"2026-12-31"
+],
+"devcenter/downloads/desire-626/": [
+"f852ce7114483b21",
+"2026-12-31"
+],
+"devcenter/downloads/desire-816-dual-sim/": [
+"6c0e21e75ef34362",
+"2026-12-31"
+],
+"devcenter/downloads/desire-816/": [
+"fce9d3cbdfb42cc2",
+"2026-12-31"
+],
+"devcenter/downloads/desire-825/": [
+"f835daa2e2372001",
+"2026-12-31"
+],
+"devcenter/downloads/desire-826-dual-sim/": [
+"c37b01710ac5a986",
+"2026-12-31"
+],
+"devcenter/downloads/one-google-play-edition/": [
+"d5a3d8a327097a55",
+"2026-12-31"
+],
+"devcenter/downloads/desire-eye/": [
+"55a524ee69f53572",
+"2026-12-31"
+],
+"devcenter/downloads/one-m8-google-play-edition/": [
+"21270f8ed078afb1",
+"2026-12-31"
+],
+"devcenter/downloads/one-m7/": [
+"88ea6900acf95ccc",
+"2026-12-31"
+],
+"devcenter/downloads/desire-326g-dual-sim/": [
+"0ea2d5540b73df9b",
+"2026-12-31"
+],
+"devcenter/downloads/desire-820-dual-sim/": [
+"8de2a149e1c96084",
+"2026-12-31"
+],
+"devcenter/downloads/one-m9-plus/": [
+"c56b0f8a479daa64",
+"2026-12-31"
+],
+"devcenter/downloads/e9-plus-dual-sim/": [
+"8f418871375b0bdc",
+"2026-12-31"
+],
+"devcenter/downloads/one-e9/": [
+"54ef59730ceffb90",
+"2026-12-31"
+],
+"devcenter/downloads/one-m8-ace/": [
+"b1b8601fd436cd35",
+"2026-12-31"
+],
+"devcenter/downloads/desire-610/": [
+"312b9b4bbd256ed3",
+"2026-12-31"
+],
+"devcenter/downloads/one-m7-802w/": [
+"20dd30b06125284e",
+"2026-12-31"
+],
+"devcenter/downloads/one-max/": [
+"6cf8ea22e2db94a4",
+"2026-12-31"
+],
+"devcenter/downloads/one-m8-eye/": [
+"994b7af21dc403eb",
+"2026-12-31"
+],
+"devcenter/downloads/desire-820/": [
+"6953cb9a8e755bf3",
+"2026-12-31"
+],
+"devcenter/downloads/one-mini/": [
+"62a617704da85873",
+"2026-12-31"
+],
+"devcenter/downloads/desire-620/": [
+"9b90b954b81246f6",
+"2026-12-31"
+],
+"devcenter/downloads/one-remix/": [
+"e46cdc1887d0d9d0",
+"2026-12-31"
+],
+"devcenter/downloads/butterfly-2/": [
+"267986a471155553",
+"2026-12-31"
+],
+"devcenter/downloads/one-m8-dual-sim/": [
+"2120c7a9f433ae74",
+"2026-12-31"
+],
+"devcenter/downloads/butterfly-s/": [
+"795800763f61c033",
+"2026-12-31"
+],
+"devcenter/downloads/one-m8s/": [
+"2586fc8f2a6d590f",
+"2026-12-31"
+],
+"devcenter/downloads/desire-500/": [
+"6758986a3164ea23",
+"2026-12-31"
+],
+"devcenter/downloads/desire-x/": [
+"c6ad884e60759fd9",
+"2026-12-31"
+],
+"devcenter/downloads/desire-820-mini-dual-sim/": [
+"2dc0bd4fd9594016",
+"2026-12-31"
+],
+"devcenter/downloads/butterfly/": [
+"407f8194a25e0f59",
+"2026-12-31"
+],
+"devcenter/downloads/desire-700-dual-sim/": [
+"dedbde6b778403c3",
+"2026-12-31"
+],
+"devcenter/downloads/desire-616/": [
+"80a7b8b88a99bf40",
+"2026-12-31"
+],
+"devcenter/downloads/one-mini-2/": [
+"3cd2da0835ecf481",
+"2026-12-31"
+],
+"devcenter/downloads/one-x/": [
+"a7702b2b11e7f16a",
+"2026-12-31"
+],
+"devcenter/downloads/e1/": [
+"73bf83bdbce4c269",
+"2026-12-31"
+],
+"devcenter/downloads/desire-210/": [
+"dadc4cf055ca979e",
+"2026-12-31"
+],
+"devcenter/downloads/desire-s/": [
+"8bc4adb7992bdf3b",
+"2026-12-31"
+],
+"devcenter/downloads/desire/": [
+"52227f497502fcd1",
+"2026-12-31"
+],
+"devcenter/downloads/wildfire/": [
+"341947cdee72be24",
+"2026-12-31"
+],
+"devcenter/downloads/raider/": [
+"f02ab523502ec495",
+"2026-12-31"
+],
+"devcenter/downloads/evo-3d/": [
+"dac878a2fdd3e547",
+"2026-12-31"
+],
+"devcenter/downloads/evo-4g-lte/": [
+"0b6734ca12c6a6d7",
+"2026-12-31"
+],
+"devcenter/downloads/wildfire-s/": [
+"7c24c59d5b1a5555",
+"2026-12-31"
+],
+"devcenter/downloads/sensation/": [
+"d735ef37410b555a",
+"2026-12-31"
+],
+"devcenter/downloads/desire-c/": [
+"df63a5aa93bebe7b",
+"2026-12-31"
+],
+"devcenter/downloads/one-s/": [
+"b1725fc05bad3492",
+"2026-12-31"
+],
+"devcenter/downloads/one-xl/": [
+"f8099e4672bbba82",
+"2026-12-31"
+],
+"devcenter/downloads/one-sv/": [
+"8d3e203e020c18d7",
+"2026-12-31"
+],
+"devcenter/downloads/hero/": [
+"2a4026e0bfc6bad7",
+"2026-12-31"
+],
+"devcenter/downloads/chacha/": [
+"4c67b2105e491e53",
+"2026-12-31"
+],
+"devcenter/downloads/desire-310-dual-sim/": [
+"81b548ee5633817e",
+"2026-12-31"
+],
+"devcenter/downloads/desire-310/": [
+"1f3bfa53bbfa3be5",
+"2026-12-31"
+],
+"devcenter/downloads/desire-516-dual-sim/": [
+"aaf418bd65dbd332",
+"2026-12-31"
+],
+"devcenter/downloads/desire-516t/": [
+"0d272b34101cc7d4",
+"2026-12-31"
+],
+"devcenter/downloads/desire-516w/": [
+"23772fd0f454d709",
+"2026-12-31"
+],
+"devcenter/downloads/desire-516d/": [
+"3aa016e8fc8b113c",
+"2026-12-31"
+],
+"devcenter/downloads/desire-316/": [
+"8766814f9160529c",
+"2026-12-31"
+],
+"devcenter/downloads/desire-601/": [
+"3bef38be7690023c",
+"2026-12-31"
+],
+"devcenter/downloads/one-x-plus/": [
+"cd41a2e3f64ead4b",
+"2026-12-31"
+],
+"devcenter/downloads/desire-600/": [
+"8edd05db480f3f6f",
+"2026-12-31"
+],
+"devcenter/downloads/droid-dna/": [
+"922f8d45a80643b8",
+"2026-12-31"
+],
+"devcenter/downloads/desire-300/": [
+"61e65c2a6880a32e",
+"2026-12-31"
+],
+"devcenter/downloads/one-vx/": [
+"6b816db5c739f516",
+"2026-12-31"
+],
+"devcenter/downloads/j-one/": [
+"588ee94369b01d93",
+"2026-12-31"
+],
+"devcenter/downloads/desire-200/": [
+"351f7c61acfec563",
+"2026-12-31"
+],
+"devcenter/downloads/desire-u/": [
+"63665d3f97aedbe8",
+"2026-12-31"
+],
+"devcenter/downloads/desire-v/": [
+"9cb5688ef599ee43",
+"2026-12-31"
+],
+"devcenter/downloads/desire-sv/": [
+"d3700bf021930718",
+"2026-12-31"
+],
+"devcenter/downloads/one-sc/": [
+"421dbb6eb5f9757f",
+"2026-12-31"
+],
+"devcenter/downloads/rezound/": [
+"b8802a41c52be297",
+"2026-12-31"
+],
+"devcenter/downloads/sensation-xl/": [
+"0517a1937690675f",
+"2026-12-31"
+],
+"devcenter/downloads/desire-vc/": [
+"38354766d71e2182",
+"2026-12-31"
+],
+"devcenter/downloads/one-v/": [
+"5896d6f88a3f1d7f",
+"2026-12-31"
+],
+"devcenter/downloads/explorer/": [
+"72e58c4879799954",
+"2026-12-31"
+],
+"devcenter/downloads/rhyme/": [
+"b22f7c80e8a0ba34",
+"2026-12-31"
+],
+"devcenter/downloads/desire-hd/": [
+"39674c46cece5b81",
+"2026-12-31"
+],
+"devcenter/downloads/first/": [
+"cba1063276bf659c",
+"2026-12-31"
+],
+"devcenter/downloads/thunderbolt/": [
+"378d661a50d887ee",
+"2026-12-31"
+],
+"devcenter/downloads/evo-v-4g/": [
+"c603937972eefc7d",
+"2026-12-31"
+],
+"devcenter/downloads/evo-design-4g/": [
+"fa4146cbce66483b",
+"2026-12-31"
+],
+"devcenter/downloads/j/": [
+"2e5a7e4840476363",
+"2026-12-31"
+],
+"devcenter/downloads/j-butterfly/": [
+"703f3cc90a47e5c3",
+"2026-12-31"
+],
+"devcenter/downloads/infobar-a02/": [
+"674cc96811cdfdfe",
+"2026-12-31"
+],
+"devcenter/downloads/x920e-china/": [
+"109acc5a782312de",
+"2026-12-31"
+],
+"devcenter/downloads/s710d/": [
+"28664165cc0f4fa4",
+"2026-12-31"
+],
+"devcenter/downloads/sensation-xe/": [
+"93a29d240b35580a",
+"2026-12-31"
+],
+"devcenter/downloads/vivid/": [
+"d67a12875df140a9",
+"2026-12-31"
+],
+"devcenter/downloads/one-xc/": [
+"cd8f9b228b13b6e0",
+"2026-12-31"
+],
+"devcenter/downloads/droid-incredible-4g-lte/": [
+"54a690b86f4e158e",
+"2026-12-31"
+],
+"devcenter/downloads/desire-4g-lte/": [
+"63189d7487e3f74e",
+"2026-12-31"
+],
+"devcenter/downloads/desire-z/": [
+"b6486a751d6d0f79",
+"2026-12-31"
+],
+"devcenter/downloads/amaze/": [
+"efefbe804f2e1b8d",
+"2026-12-31"
+],
+"devcenter/downloads/incredible-s/": [
+"7a908d8ca6b5c43d",
+"2026-12-31"
+],
+"devcenter/downloads/evo-view-4g/": [
+"f44e0365b57d3ddc",
+"2026-12-31"
+],
+"devcenter/downloads/inspire-4g/": [
+"7a22ebfa820a87c4",
+"2026-12-31"
+],
+"devcenter/downloads/legend/": [
+"f608149945304eb9",
+"2026-12-31"
+],
+"devcenter/downloads/hero-s/": [
+"f78588a2ec3c5c28",
+"2026-12-31"
+],
+"devcenter/downloads/salsa/": [
+"0bdd5190f07a0ca6",
+"2026-12-31"
+],
+"devcenter/downloads/flyer/": [
+"b1415c166ef4b70b",
+"2026-12-31"
+],
+"devcenter/downloads/droid-incredible/": [
+"0a89ff074e15dfa4",
+"2026-12-31"
+],
+"devcenter/downloads/aria/": [
+"f0bfcd7768b4926c",
+"2026-12-31"
+],
+"devcenter/downloads/one-xt/": [
+"f51840678a2da944",
+"2026-12-31"
+],
+"devcenter/downloads/evo-4g-plus/": [
+"1ab8f330a525ea9e",
+"2026-12-31"
+],
+"devcenter/downloads/g2/": [
+"9de46656246c74e1",
+"2026-12-31"
+],
+"devcenter/downloads/evo-shift-4g/": [
+"eed385d37dbfb6c1",
+"2026-12-31"
+],
+"devcenter/downloads/flyer-4g/": [
+"23d6162d2887103f",
+"2026-12-31"
+],
+"devcenter/downloads/mytouch-4g/": [
+"8d9209326c6ffe87",
+"2026-12-31"
+],
+"devcenter/downloads/mytouch-4g-slide/": [
+"af849e5a89e6df18",
+"2026-12-31"
+],
+"devcenter/downloads/gratia/": [
+"403a2a4fee58a6aa",
+"2026-12-31"
+],
+"devcenter/downloads/evo-wimax/": [
+"b2c92964bbaf1e98",
+"2026-12-31"
+],
+"devcenter/downloads/jetstream/": [
+"f3be7677b9bd44a6",
+"2026-12-31"
+],
+"devcenter/downloads/droid-incredible-2/": [
+"7c2e03b95800d6ad",
+"2026-12-31"
+],
+"devcenter/downloads/merge/": [
+"a95b7763857e9cbe",
+"2026-12-31"
+],
+"devcenter/downloads/dream/": [
+"0df0c1ff094c4d1d",
+"2026-12-31"
+],
+"devcenter/downloads/droid-eris/": [
+"53563aed6e4790fa",
+"2026-12-31"
+],
+"devcenter/downloads/evo-4g/": [
+"8fe75719a084bfe9",
+"2026-12-31"
+],
+"devcenter/downloads/magic/": [
+"c9e10918fe8bf94a",
+"2026-12-31"
+],
+"devcenter/downloads/mytouch-3g/": [
+"496339741dccf44a",
+"2026-12-31"
+],
+"devcenter/downloads/mytouch-3g-slide/": [
+"e95221920e52f082",
+"2026-12-31"
+],
+"devcenter/downloads/nexus-one/": [
+"37c6aa878f2f4d75",
+"2026-12-31"
+],
+"devcenter/downloads/tattoo/": [
+"9d181e3c46ceaca9",
+"2026-12-31"
+],
+"devcenter/downloads/devices/": [
+"5cf6a9c9b2fe8295",
+"2026-12-31"
+],
+"api/addon-docs/reference/classes": [
+"62b67e1f685b7fef",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/app/HtcAlertController.AlertParams.OnPrepareListViewListener": [
+"d87b43cd43b1f455",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/app/HtcAlertController.AlertParams": [
+"9c995d2bb9ec9500",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/app/HtcAlertController": [
+"7b474266f51e161c",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/app/package-summary": [
+"fc756c0ff53d1d7b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/content/CarouselProvider": [
+"dd0b179dc229f9f8",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/content/package-summary": [
+"3208a71232413674",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/content/CarouselProvider": [
+"475d7d6a60522c38",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/content/package-summary": [
+"5d4389e4f6af6afa",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/AdapterView.AdapterContextMenuInfo": [
+"055f8c4420927ba5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/AdapterView.OnItemClickListener": [
+"a429343e837b1f0e",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/AdapterView.OnItemLongClickListener": [
+"95993c13f0fca3f9",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/AdapterView.OnItemSelectedListener": [
+"38caa97195fec7b7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/AdapterView": [
+"f947881e97ab8d82",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/CarouselFragment.EditModeListener": [
+"32738720ce540faf",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/CarouselFragment": [
+"74c8af34df8b699f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/CarouselHost.OnTabChangeListener": [
+"5cfa96511c6cbbb6",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/CarouselHost": [
+"24ba68e81127fc8f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/CarouselTabSpec": [
+"e37bc54aa5f047aa",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/CarouselWidget": [
+"607afaed00c2609b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/fragment/widget/package-summary": [
+"8c3527724af7d45d",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/lockscreen/fusion/open/SimpleEngine": [
+"fc58e8269df30a4e",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/lockscreen/fusion/open/SimpleIdleScreenService": [
+"640221be1cd90222",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/lockscreen/fusion/open/package-summary": [
+"886a159325c25375",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/lockscreen/open/phone/PhoneCallUIService.PhoneCallUIState": [
+"7d743fbdadd5c4c5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/lockscreen/open/phone/PhoneCallUIService": [
+"d00c82f61c549799",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/lockscreen/open/phone/package-summary": [
+"8c6986cd65903946",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/AbsSerializeDAO": [
+"8c1d26b5f0a01349",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/HtcPaintingUtil": [
+"7134b11e06577986",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/HtcPaintingView.OnCacheListener": [
+"81b42a6873bcc3a7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/HtcPaintingView": [
+"bf1cec051f56f1f4",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/HtcPen.EraserPen": [
+"142fa59a4b02778d",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/HtcPen": [
+"1c32a4e30afe6a94",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IPaintingCallBack.ActionResult": [
+"100522c0063cc520",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IPaintingCallBack.ActionType": [
+"e13216a36c000320",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IPaintingCallBack.IActionCallback": [
+"7d7395d6f97a824b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IPaintingCallBack": [
+"5ca331305d976382",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IPaintingView.OnPaintingViewListener": [
+"bb0b089114e0100b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IPaintingView": [
+"760e8fd9be807231",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IStrokeNotifyPaintingView.OnStrokeListener": [
+"c930103b1afa8fb8",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/IStrokeNotifyPaintingView": [
+"2d2b239831eb9186",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/MotionPoint": [
+"3b56cc5768c43e19",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/StrokeEventArg.StrokeEndingState": [
+"6be9ccfab28d84e5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/StrokeEventArg.StrokeMoveEventArg": [
+"5f121768f29fb0cd",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/StrokeEventArg.StrokeStatus": [
+"1d11cfebea7989f9",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/StrokeEventArg.StrokeStatusChangeEventArg": [
+"4325f0c8bf218aba",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/StrokeEventArg": [
+"93ec8aed8daa5ca9",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/StrokeProperties": [
+"7a64c4404d53f884",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/ViewPort": [
+"c45c0881b3701b53",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/package-summary": [
+"c65e8ef763b65fb3",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/render/IRenderEngine": [
+"9b26f4cef8f19195",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/render/package-summary": [
+"dcb7cc9ba1c3ebfb",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/stroke/EraserStroke": [
+"b2d9699f034fc903",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/stroke/Stroke": [
+"e931dfe6b35c25a1",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/engine/stroke/package-summary": [
+"9fb7a18840d6db36",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/pal/PALUtilities": [
+"4bf710687a926a19",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/pal/package-summary": [
+"b1da3da2a996da80",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/OnActionPerformListener": [
+"c14e71f53c9af181",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/PenMenu": [
+"1b146768d4b44713",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/highlight/IHighlightConfig15": [
+"be30dda88d9672a5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/highlight/IHighlightConfiguration.IHightlightConfigListener": [
+"bd6fcfd98b12b5a3",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/highlight/IHighlightConfiguration": [
+"83dd4307609abad6",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/highlight/package-summary": [
+"a24d5effd9751eb3",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu/package-summary": [
+"6b9f03fdf60c7156",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu15/OnActionPerformListener": [
+"5418a5583c9ae32d",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu15/PenMenu": [
+"7c02e67db329711b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu15/PenMenuConfigFactory": [
+"f1891a31e82d8900",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu15/package-summary": [
+"7ab4dc7e632fd528",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu15/view/ContinuousClickTouchListener": [
+"3271b9bb66acf08e",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/penmenu15/view/package-summary": [
+"308326562aa4536b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/BasePen": [
+"c1c5b436c634ae10",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/Pen": [
+"79a9bf940aa60620",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/PenConfigAdapter": [
+"37767f54aafad401",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/PenException": [
+"e34ad37d2ebbe5e2",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/PenProps": [
+"cd3278c166b78ea1",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/PenPropsDatabase": [
+"e7aa0170daefe50b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/PenUtils": [
+"700166d49a2e5597",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/ReadOnlyPenProps": [
+"38675f56fbfd75ff",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/painting/tool/pen/package-summary": [
+"653ca00e29d90fa0",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/pen/PenEvent": [
+"822b311ca2de27f0",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/pen/package-summary": [
+"da9243b3886943b2",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/provider/SkinProviderContact.SKIN": [
+"c907bbf0c1f329e0",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/provider/SkinProviderContact": [
+"7551b289d858434b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/provider/package-summary": [
+"69c80d1308e74e3f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/res/HtcResources": [
+"3b36679c94cf294d",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/res/package-summary": [
+"6069058feb650fc5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/util/skin/HtcSkinUtil": [
+"57094651db899f6c",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/util/skin/package-summary": [
+"f26bb41acb2dc97d",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/DisplaySetting": [
+"10cf5340707d0997",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/FocusSelection": [
+"cf901d62ff4707ca",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/ScrollControl.CenterView": [
+"30e0093440acf90a",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/ScrollControl": [
+"930e85a36c0c98d9",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/package-summary": [
+"bd263d0ab5291a12",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractAdapterView.AdapterContextMenuInfo": [
+"cfcbb3d1a7666ba3",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractAdapterView.AdapterDataSetObserver": [
+"aef2b2bfb9aa3cd7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractAdapterView.OnItemClickListener": [
+"43713b6a0fd7b471",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractAdapterView.OnItemLongClickListener": [
+"6979543d218fdb48",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractAdapterView.OnItemSelectedListener": [
+"360e3b662f755ff0",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractAdapterView": [
+"c0fd62a973d0f211",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractTableView.FlingRunnable": [
+"c6d2aa7afc69de42",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractTableView.LayoutParams": [
+"bda398b269c42f08",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractTableView.OnScrollListener": [
+"728ed1b39a9cc0d7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractTableView.RecyclerListener": [
+"e8dd17440039d500",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/AbstractTableView": [
+"b1078c0066679118",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/HTableColleague": [
+"27fc87a4690f821e",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/TableColleague.OrnMeasureSpec": [
+"ff93c13c7fc1bb32",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/TableColleague": [
+"c4225d03c2021ded",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/TableLayoutParams": [
+"7b33855d27941a8a",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/TableView": [
+"e5ea4d307aed2d6b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/VTableColleague": [
+"2f61abcb5d6ca9fd",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/table/package-summary": [
+"ccd2d0395c9fbf93",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/util/ProxyListAdapter": [
+"7c09eaf9bec31ca7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/view/util/package-summary": [
+"5902a8f118ab080c",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarContainer.LayoutParams": [
+"741ffe65104479a6",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarContainer.OnResourceUpdateListener": [
+"53bfb0d2a5c4cba8",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarContainer": [
+"42aeb026dab0da38",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarDropDown": [
+"e5c723821f462eb1",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarDropDownSearch": [
+"c785dbcfbac27df5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarExt": [
+"b1e681318e98097f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarItemView": [
+"d5aef92f4665d503",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarQuickContact": [
+"27c4808a6262898a",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarSearch": [
+"be4a61159e1c2abf",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/ActionBarText": [
+"e1312d55a828db24",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/CarouselActivity": [
+"c93d9d7cae5d44de",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/CarouselHost": [
+"21de984099af2f03",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/CarouselWidget": [
+"f5578ee9a3185c7b",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.AddAnimationListener": [
+"beed217d68f63399",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.DeleteAnimationListener": [
+"2c3d807fbe7929cc",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.IntroAnimationListener": [
+"05e1ae0644a0b50f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.LayoutParams": [
+"809d0435497035cf",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.MultiChoiceModeListener": [
+"09080b5be7b6f2b7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.OnScrollListener": [
+"075489fdf274730a",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.RecyclerListener": [
+"d7619f8b8bb1c2f7",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.SelectionBoundsAdjuster": [
+"d954fcb60c0f3b76",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView": [
+"9b711cb7f2124dfd",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAbsListView.scrollToAddedPositionListener": [
+"3c1fe7dfc88b4c76",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAdapterView.AdapterContextMenuInfo": [
+"585696bb20bf4071",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAdapterView.ListStyle": [
+"46eabadbc5769664",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAdapterView.OnItemClickListener": [
+"1c8806be23e011c4",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAdapterView.OnItemLongClickListener": [
+"6f45bfc048742856",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAdapterView.OnItemSelectedListener": [
+"12444879814e3be0",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAdapterView": [
+"c4c44c8a1ad7fb08",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAlertDialog.Builder": [
+"46a30230b0279089",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcAlertDialog": [
+"dc35f7bcdead1ba5",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcDatePicker.OnDateChangedListener": [
+"ceeaaa07d6314a6e",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcDatePicker": [
+"20c6f391836e6bb9",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcDatePickerDialog.OnDateSetListener": [
+"20b4fcfc6b957863",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcDatePickerDialog": [
+"689af267d65e7c0e",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcListView.FixedViewInfo": [
+"07ab55ece31e633f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcListView": [
+"ad1a924cd2d2e6f6",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcNumberPicker.OnScrollIdleStateListener": [
+"79d6a782600f7dfa",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcNumberPicker": [
+"d577093085ca427d",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcTimePicker.OnTimeSetListener": [
+"8d6bde85352df945",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcTimePicker": [
+"fbd5762f42e43b5a",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcTimePickerDialog.OnTimeSetListener": [
+"d51bdfb23ac42ef6",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/HtcTimePickerDialog": [
+"889be61e1ba83307",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/MyTableView": [
+"966aa9a6ddb0238f",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/QuickContactBadge.QueryCallback": [
+"36e85cf7c5c0d475",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/QuickContactBadge": [
+"6cd48ad85e069d1a",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/TableViewScrollControl": [
+"8f4bbfeb2d9b2ecb",
+"2026-12-31"
+],
+"api/addon-docs/reference/com/htc/widget/package-summary": [
+"cb830263e3d74287",
+"2026-12-31"
+],
+"api/addon-docs/reference/packages": [
+"2e1fef01ebc0bec7",
+"2026-12-31"
+]
+}

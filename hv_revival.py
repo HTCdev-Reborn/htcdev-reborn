@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from urllib.parse import quote
 
-from hv_enhance import DOWNLOAD_NOTICE, IA_SEARCH, PAGES, STATUS_FEED, drive_links, enhance_site, page_path, preview_tags
+from hv_enhance import DOWNLOAD_NOTICE, IA_SEARCH, DEVICE_DATA, PAGES, QUESTIONS, STATUS_FEED, drive_links, enhance_site, page_path, preview_tags
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -95,10 +95,11 @@ REBORN_FOOTER_HTML = (
     '        <li><a href="/legal/terms/">Terms of Use</a></li>\n'
     '        <li><a href="/legal/privacy/">Privacy Policy</a></li>\n'
     '        <li><a href="/about">About HTCdev</a></li>\n'
-    '        <li><a href="/how-it-works/">How It Works</a></li>\n'
+    '        <li><a href="/devcenter/downloads/devices/">Files by Device</a></li>\n'
+    '        <li><a href="/questions/">Questions</a></li>\n'
     '        <li><a href="/status/">Archive Status</a></li>\n'
     '        <li><a href="/open-letter/">Open Letter to HTC</a></li>\n'
-    '        <li><a href="/community/">Community &amp; Drivers</a></li>\n'
+    '        <li><a href="/community/">Community</a></li>\n'
     '        <li><a href="https://github.com/HTCdev-Reborn" target="_blank" rel="noopener">GitHub</a></li>\n'
     '      </ul>\n'
     '    </div>\n'
@@ -252,6 +253,10 @@ COMMUNITY_PAGE_HTML = render_static_page(
     </table>
     """
 )
+
+QUESTIONS_PAGE_HTML = render_static_page(
+    "HTCdev Shutdown: Questions and Answers",
+    "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in QUESTIONS))
 
 HOW_IT_WORKS_PAGE_HTML = render_static_page(
     "How HTCdev Reborn Works",
@@ -682,6 +687,7 @@ def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "
         head = "".join(f'<th scope="col">{h}</th>' for h in ("File", "Kernel", "Android", "Size", "Type", "Carrier", "Region", "Software version"))
         path = f"devcenter/downloads/{slugs[device]}/"
         PAGES[path] = (f"{name} Kernel Source Code and Downloads", summary + ". With carriers, regions and software versions.")
+        DEVICE_DATA[path] = [name, f"{name} kernel source"] + [f"Android {v}" for v in android] + [f"kernel {v}" for v in kernels]
         save(path, f"{e(name)} Kernel Source Code and Downloads", (
             f'<p class="rv-crumbs"><a href="/devcenter/downloads/">File search</a> &rsaquo; <a href="/{DEVICES}">All devices</a> &rsaquo; {e(name)}</p>\n'
             f"<p>{'This is' if len(files) == 1 else 'These are'} the {e(summary[2:] if len(files) == 1 else summary)}. Match the software version, carrier and region to your phone before you use a file.</p>\n"
@@ -752,6 +758,7 @@ def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory
         "register/bootloader/index.html": REGISTER_PAGE_HTML,
         "open-letter/index.html": LETTER_PAGE_HTML,
         "community/index.html": COMMUNITY_PAGE_HTML,
+        "questions/index.html": QUESTIONS_PAGE_HTML,
         "how-it-works/index.html": HOW_IT_WORKS_PAGE_HTML,
         "legal/terms/index.html": TERMS_PAGE_HTML,
         "legal/privacy/index.html": PRIVACY_PAGE_HTML,
