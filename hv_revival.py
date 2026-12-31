@@ -631,12 +631,12 @@ def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "
     devices = {}
     for r in entries:
         if r["device"] not in ("", "N/A"):
-            devices.setdefault(r["device"], {}).setdefault(r["filename"], []).append(r)
+            devices.setdefault(r["device"], {}).setdefault(r.get("saved_as", r["filename"]), []).append(r)
     slugs = {d: device_slug(d) for d in devices}
     if len(set(slugs.values())) != len(slugs) or "devices" in slugs.values():
         raise ValueError("Two devices would share one page address")
     version_key = lambda v: [int(n) for n in re.findall(r"\d+", v)]
-    notice = "" if files_url else DOWNLOAD_NOTICE.replace("The green button downloads", "Each Download button gets the file").replace('<p class="rv-notice">', '<div class="rv-box">').replace("</p>", "</div>")
+    notice = "" if files_url else DOWNLOAD_NOTICE.replace("The green button downloads", "Each Download button gets the file").replace("Each file's <strong>SHA-256</strong> link shows its checksum, so you can check your copy.", 'You can <a href="#check">check your copy</a> with the SHA-256 checksum under each file.').replace('<p class="rv-notice">', '<div class="rv-box">').replace("</p>", "</div>")
 
     def save(path, title, body):
         dest = root / path / "index.html"
@@ -672,7 +672,11 @@ def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "
                                  ("Carrier", "carrier"), ("Region", "region"), ("Software version", "description")):
                 values = [v.lstrip("v") for v in distinct(group, key)] if key == "android_version" else distinct(group, key)
                 cells.append((heading, e(", ".join(values[:1] if key == "size_label" else values))))
-            lines.append("<tr>" + "".join(f'<td data-label="{h}">{v}</td>' for h, v in cells) + "</tr>")
+            anchor = f' id="f-{drive}"' if drive else ""
+            lines.append(f"<tr{anchor}>" + "".join(f'<td data-label="{h}">{v}</td>' for h, v in cells) + "</tr>")
+            if group[0].get("sha256"):
+                lines.append(f'<tr class="rv-sum"><td colspan="{len(cells)}"><strong>SHA-256</strong> <code>{group[0]["sha256"]}</code> '
+                             f'<button type="button" class="rv-copy" aria-label="Copy the SHA-256 checksum for {e(real)}">Copy</button></td></tr>')
         head = "".join(f'<th scope="col">{h}</th>' for h in ("File", "Kernel", "Android", "Size", "Type", "Carrier", "Region", "Software version"))
         path = f"devcenter/downloads/{slugs[device]}/"
         PAGES[path] = (f"{name} Kernel Source Code and Downloads", summary + ". With carriers, regions and software versions.")
@@ -680,11 +684,18 @@ def add_device_pages(root: pathlib.Path, entries: list[dict], files_url: str = "
             f'<p class="rv-crumbs"><a href="/devcenter/downloads/">File search</a> &rsaquo; <a href="/{DEVICES}">All devices</a> &rsaquo; {e(name)}</p>\n'
             f"<p>{'This is' if len(files) == 1 else 'These are'} the {e(summary[2:] if len(files) == 1 else summary)}. Match the software version, carrier and region to your phone before you use a file.</p>\n"
             f'{notice}<table class="rv-table rv-files">\n<tr>{head}</tr>\n' + "\n".join(lines) + "\n</table>\n"
+            '<div id="rv-sum-status" class="rv-sr" role="status" aria-live="polite"></div>\n'
+            '<h2 class="rv-group" id="check">Check your download</h2>\n'
+            "<p>A checksum is a fingerprint of a file. Run the command for your computer, with your file's name in place of FILE. "
+            "If the result matches the SHA-256 shown above, your copy is complete and unchanged.</p>\n"
+            "<ul>\n<li><strong>Windows:</strong> <code>certutil -hashfile FILE SHA256</code></li>\n"
+            "<li><strong>Mac:</strong> <code>shasum -a 256 FILE</code></li>\n"
+            "<li><strong>Linux:</strong> <code>sha256sum FILE</code></li>\n</ul>\n"
             "<h2 class=\"rv-group\">Related guides</h2>\n<ul>\n"
             '<li><a href="/bootloader/building_kernels/">How to build an HTC kernel from source</a></li>\n'
             '<li><a href="/bootloader/">Unlocking an HTC bootloader</a></li>\n'
             '<li><a href="/community/">HTC drivers, S-OFF and unlock resources</a></li>\n'
-            '<li><a href="/assets/data/SHA256SUMS.txt">SHA-256 checksums for the saved files</a></li>\n</ul>'))
+            '<li><a href="/assets/data/SHA256SUMS.txt">SHA-256 checksums for all saved files</a></li>\n</ul>\n<script type="text/javascript" src="/assets/js/checksums.js"></script>'))
 
     groups = {"HTC One": [], "HTC Desire": [], "HTC U series": [], "Other HTC devices": []}
     for device in sorted(devices, key=lambda d: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", device_name(d).lower())]):
@@ -760,11 +771,17 @@ def build_revival(site_root: pathlib.Path, revival_root: pathlib.Path, inventory
         entries.sort(key=lambda r: not r["device"])
         drive_json = inventory_json.with_name("drive_files.json")
         drive = json.loads(drive_json.read_text(encoding="utf-8")) if drive_json.exists() and not files_url else {}
+        sums_txt = pathlib.Path("archive/SHA256SUMS.txt")
+        sums = {name: digest for digest, name in (line.split("  ", 1) for line in sums_txt.read_text(encoding="utf-8").splitlines() if "  " in line)} if sums_txt.exists() else {}
         for r in entries:
+            if r["device"] not in ("", "N/A"):
+                r["page"] = f"/devcenter/downloads/{device_slug(r['device'])}/"
             r["url"] = file_url(r["url"], files_url)
             real = REAL_NAMES.get(r["filename"], r["filename"])
             if real in drive:
                 r["drive"] = drive[real]
+                if real in sums:
+                    r["sha256"] = sums[real]
                 if real != r["filename"]:
                     r["saved_as"] = real
         data_dest.write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")

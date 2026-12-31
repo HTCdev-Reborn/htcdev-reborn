@@ -47,6 +47,9 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus, [tabindex="0"]
 .rv-table, .rv-table th, .rv-table td, .rv-table tr { border-color: #454545 !important; }
 #main .rv-table th { background: #333; }
 .rv-files td:before { color: #a8a8a8; }
+.rv-files tr.rv-sum td { color: #a8a8a8; }
+#main .rv-files tr[id]:target td, #main .rv-files tr[id]:target + .rv-sum td { background: #2c3a17 !important; }
+.rv-copy { border-color: #6a6a6a; background: #333; color: #ececec; }
 
 img[src$="/android_device-02.png"] { content: url(/assets/img/dark-android-device.png); }
 img[src$="/Android_Header-02.png"] { content: url(/assets/img/dark-android-header.png); }

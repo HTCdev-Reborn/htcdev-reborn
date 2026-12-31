@@ -26,6 +26,11 @@
       + '<span><img src="/assets/img/search/download.png" style="margin-top: 6px;" alt="Download ' + name + '" /></span></a>';
   }
 
+  function sumLink(r) {
+    if (!r.sha256) return '';
+    return '<a href="' + (r.page ? esc(r.page) + '#f-' + esc(r.drive) : '/assets/data/SHA256SUMS.txt') + '" class="rv-sumlink">SHA-256<span class="rv-sr"> for ' + esc(r.saved_as || r.filename) + '</span></a>';
+  }
+
   function trimStr(s) {
     return String(s || '').replace(/^\s+|\s+$/g, '');
   }
@@ -76,7 +81,7 @@
         + '<td class="download_kernel">' + esc(r.kernel) + '</td>'
         + '<td class="download_android-version">' + esc(r.android_version) + '</td>'
         + '<td class="download_size">' + esc(r.size_label) + '</td>'
-        + '<td class="download_descrip"><p>' + esc(r.description) + '</p></td>'
+        + '<td class="download_descrip"><p>' + esc(r.description) + '</p>' + sumLink(r) + '</td>'
         + '<td class="download_link">' + fileLink(r) + '</td>'
         + '</tr>'
       );

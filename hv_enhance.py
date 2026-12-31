@@ -233,7 +233,7 @@ LETTER_BANNER = ('<div class="rv-banner" role="region" aria-label="Open letter t
 DRIVE_FOLDER = "https://drive.google.com/drive/folders/1EaFy0yD7K_uDqdJRWVfm-QhrJ6tB9mb_"
 DOWNLOAD_NOTICE = (
     f'<p class="rv-notice"><strong>These are our saved copies, not HTC\'s server.</strong> The green button downloads from Google. For files over 100 MB, Google first says it can\'t scan them for viruses. Click <strong>Download anyway</strong> to continue. '
-    f'You can <a href="/status/#checksums">check any file against its checksum</a>. If Google says a file has had too many downloads, '
+    f'Each file\'s <strong>SHA-256</strong> link shows its checksum, so you can check your copy. If Google says a file has had too many downloads, '
     f'try again in a day or look for it on <a href="{IA_SEARCH}" target="_blank" rel="noopener">Internet Archive</a>. '
     f'You can also <a href="{DRIVE_FOLDER}" target="_blank" rel="noopener">open the whole folder in Google Drive</a>.</p>\n')
 
@@ -581,6 +581,8 @@ Prefer the JSON to the search page, which shows 15 rows at a time using JavaScri
 - `size_label`: size as HTC displayed it. `size_bytes_est` is an estimate and may be null
 - `filename`, `url`: the file name and HTC's address for it
 - `drive`: the ID of this archive's copy on Google Drive
+- `sha256`: the SHA-256 checksum of the saved file
+- `page`: this site's page for the device
 - `saved_as`: the real file name, where HTC's catalog had it wrong
 
 {where}

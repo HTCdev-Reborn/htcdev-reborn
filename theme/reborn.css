@@ -25,6 +25,12 @@
 .rv-get .white-button { float:left;text-decoration:none; }
 .rv-get .rv-drive { float:left;margin:4px 0 0 6px;padding:4px; }
 @media screen and (min-width: 701px) { #main table.downloads td.download_link { padding-top:8px;padding-bottom:4px; } }
+.rv-files tr.rv-sum td { border-top:0;padding-top:0;color:#595959; }
+.rv-files tr[id] td { border-bottom:0; }
+.rv-files tr[id]:target td, .rv-files tr[id]:target + .rv-sum td { background:#eef6df; }
+.rv-body .rv-sum code { margin:0 4px;font-size:12px;word-break:break-all; }
+.rv-copy { display:none;padding:3px 10px;border:1px solid #8a8a8a;border-radius:4px;background:#fff;color:#333;font:bold 11px Arial, Helvetica, sans-serif;cursor:pointer; }
+.rv-sumlink { font-size:11px;line-height:16px; }
 .rv-files { table-layout:fixed; }
 .rv-files td { overflow-wrap:anywhere;word-wrap:break-word; }
 .rv-files th:first-child { width:25%; }
@@ -264,6 +270,12 @@ a:focus:not(:focus-visible), [tabindex="0"]:focus:not(:focus-visible) { outline:
   .rv-files td:before { content: attr(data-label) ": "; color: #595959; }
   .rv-files td:first-child { font-weight: bold; }
   .rv-files td:first-child:before { content: none; }
+  .rv-table tr.rv-sum { padding: 0 0 14px; border-top: 0; }
+  .rv-table tr[id] { padding-bottom: 0; }
+  .rv-files tr.rv-sum td { font-weight: normal; }
+  .rv-body .rv-sum code { display: block !important; margin: 6px 0; }
+  .rv-copy { padding: 8px 16px; font-size: 13px; }
+  .rv-sumlink { display: inline-block; padding: 4px 0; font-size: 13px; }
   .rv-body .rv-devices li { float: none; width: auto; margin: 0; padding: 10px 0; font-size: 16px; }
 
   #downloads-container { padding: 0 16px 8px; background: none; }
