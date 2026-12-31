@@ -26,8 +26,10 @@ def tail(path, size):
     try:
         with open(path, "rb") as f:
             f.seek(0, 2)
-            f.seek(max(0, f.tell() - size))
-            return f.read().decode("utf-8", "replace").replace("\r", "\n")
+            start = max(0, f.tell() - size)
+            f.seek(start)
+            text = f.read().decode("utf-8", "replace").replace("\r", "\n")
+            return text.partition("\n")[2] if start else text
     except OSError:
         return ""
 
@@ -67,10 +69,10 @@ def drive_log(files):
     text = tail(ARCHIVE / "upload_gdrive.log", 400000)
     text = text.rsplit("=== Starting", 1)[-1]
     stamp = lambda s: int(time.mktime(time.strptime(s, "%Y/%m/%d %H:%M:%S")))
-    copied = {name: stamp(when) for when, name in re.findall(r"^(\S+ \S+) INFO\s+: files/(.+?): Copied", text, re.M) if name in files}
+    copied = {name: stamp(when) for when, name in re.findall(r"^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) INFO\s+: files/(.+?): Copied", text, re.M) if name in files}
     unit = {"KiB": 1 << 10, "MiB": 1 << 20, "GiB": 1 << 30}
     points = [(stamp(when), float(n) * unit[u]) for when, n, u in
-              re.findall(r"^(\S+ \S+) INFO\s+:\s+([\d.]+) ([KMG]iB) / ", text, re.M)]
+              re.findall(r"^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) INFO\s+:\s+([\d.]+) ([KMG]iB) / ", text, re.M)]
     points = [p for p in points if p[0] > time.time() - WINDOW]
     rate = 0
     if len(points) > 1 and points[-1][0] - points[0][0] >= 300:
