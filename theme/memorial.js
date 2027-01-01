@@ -33,7 +33,7 @@
     box.innerHTML = '<div class="rv-m-bar"><div class="rv-m-in"><span class="rv-m-logo" role="img" aria-label="HTCdev Reborn"></span>'
       + '<span class="rv-m-sub" aria-hidden="true">REBORN</span><span class="rv-m-who">Unofficial community archive</span></div></div>'
       + '<div class="rv-m-stage"><div class="rv-m-main">'
-      + '<div class="rv-m-phone" role="img" aria-label="An HTC Sensation with its screen off"></div>'
+      + '<div class="rv-m-phone" role="img" aria-label="An HTC Sensation showing the HTCdev homepage from 2011"></div>'
       + '<div class="rv-m-text"><h1 id="rv-memorial-name">HTCdev</h1><p class="rv-m-years">2011&ndash;2026</p>'
       + '<p class="rv-m-note">HTC\'s developer site is now offline. Its guides, documentation and downloads are preserved here.</p>'
       + '<button type="button" id="rv-memorial-enter">Continue to HTCdev Reborn</button></div></div></div>'
