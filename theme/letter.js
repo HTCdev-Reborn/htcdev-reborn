@@ -11,7 +11,7 @@
   function say(s) { status.innerHTML = s; }
 
   open.onclick = function() {
-    open.href = 'mailto:' + encodeURIComponent(to.value).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(subject.value) + '&body=' + encodeURIComponent(crlf(body.value));
+    open.href = 'mailto:' + encodeURIComponent(to.value).replace(/%40/g, '@').replace(/%2C(%20)*/g, ',') + '?subject=' + encodeURIComponent(subject.value) + '&body=' + encodeURIComponent(crlf(body.value));
   };
 
   function copyOld() {

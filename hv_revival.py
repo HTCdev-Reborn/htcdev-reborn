@@ -290,17 +290,17 @@ HOW_IT_WORKS_PAGE_HTML = render_static_page(
     """
 )
 
-EMAIL_TO = "Webmaster_NA@htc.com"
+EMAIL_TO = "nam_support@htc.com, spokesman@htc.com"
 EMAIL_SUBJECT = "Please release an offline HTC bootloader unlock service"
 EMAIL_BODY = """Hello HTC,
 
-HTCdev will close on December 31, 2026. After that, there will be no official way to unlock the bootloader of an HTC phone, because only your server can create the Unlock_code.bin file each phone needs.
+HTCdev went offline on December 31, 2026. There is now no official way to unlock the bootloader of an HTC phone, because only your server can create the Unlock_code.bin file each phone needs.
 
-Please release an offline unlock service so that owners can still unlock their phones. Any one of these would help:
+Please release an offline unlock service so that owners can unlock their phones again. Any one of these would help:
 
-1. An offline tool that turns an identifier token into an Unlock_code.bin file, for every phone HTCdev supports today.
+1. An offline tool that turns an identifier token into an Unlock_code.bin file, for every phone HTCdev supported.
 2. A final signed unlock file or update for each supported model.
-3. If neither can be ready in time, please keep the token page running until one is.
+3. If neither is ready yet, please bring the token page back until one is.
 
 These phones still work. Unlocking them lets owners run newer community software, use the kernel source code you published, and keep the phones out of the trash.
 
@@ -313,7 +313,7 @@ Thank you,
 [Your country]
 [Your HTC phone, if you have one]
 """
-EMAIL_LINK = "mailto:" + EMAIL_TO + "?subject=" + quote(EMAIL_SUBJECT) + "&amp;body=" + quote(EMAIL_BODY.replace("\n", "\r\n"))
+EMAIL_LINK = "mailto:" + EMAIL_TO.replace(" ", "") + "?subject=" + quote(EMAIL_SUBJECT) + "&amp;body=" + quote(EMAIL_BODY.replace("\n", "\r\n"))
 
 LETTER_PAGE_HTML = render_static_page(
     "An Open Letter to HTC",
@@ -322,6 +322,8 @@ LETTER_PAGE_HTML = render_static_page(
     <p>December 28, 2026</p>
 
     <p class="rv-letter-jump"><a href="#help">How you can help</a> &nbsp;|&nbsp; <a href="#email-htc">Email HTC yourself</a></p>
+
+    <div class="rv-box"><strong>Update, December 31, 2026:</strong> HTCdev is now offline, and HTC has not released an offline unlock service that we know of. The letter below is unchanged, and we are still asking.</div>
 
     <p>To HTC Corporation,</p>
 
@@ -359,13 +361,13 @@ LETTER_PAGE_HTML = render_static_page(
 
     <div class="rv-help" id="help">
     <h3>How you can help</h3>
-    <p>The first two matter most before December 31, 2026.</p>
+    <p>HTCdev went offline on December 31, 2026, so asking HTC directly matters most now.</p>
     <ol>
-      <li><strong>Save the unlock file for every HTC phone you own.</strong> Do this even if you do not plan to unlock it now. Get your identifier token by following the <a href="/bootloader/unlock-instructions/">unlock instructions</a>, then submit it on <a href="https://www.htcdev.com/bootloader/" target="_blank" rel="noopener">HTC's own site</a>. You may need a free HTCdev account. HTC emails you <code>Unlock_code.bin</code>. Getting the file does not unlock the phone. That only happens if you flash it. Name each file after its phone and keep two copies in different places. HTC does not support every model, including those released after June 2018.</li>
       <li><strong>Email HTC.</strong> Use the <a href="#email-htc">ready-made message below</a>. One polite message in your own words, naming the phone you own, is worth more than many identical ones.</li>
-      <li><strong>Write to HTC by post.</strong> A paper letter can still make the case after the site closes. Use the <a href="#post-htc">addresses below</a>.</li>
+      <li><strong>Back up any unlock file you already have.</strong> Search your email and old computers for <code>Unlock_code.bin</code>. Each file only works on the phone it was made for, and HTCdev can't send a new one while it is offline. Name each file after its phone and keep two copies in different places.</li>
+      <li><strong>Write to HTC by post.</strong> A paper letter can still make the case. Use the <a href="#post-htc">addresses below</a>.</li>
       <li><strong>Share this page.</strong> Post it where HTC owners, Android developers and phone collectors will see it, and tell friends who still have an HTC phone in a drawer.</li>
-      <li><strong>Save the files your phone needs.</strong> Find your model in the <a href="/devcenter/downloads/">download catalog</a> and keep a copy of its kernel source code and any ROM updates while HTC's server is still up.</li>
+      <li><strong>Save the files your phone needs.</strong> Find your model in the <a href="/devcenter/downloads/">download catalog</a> and keep a copy of its kernel source code and any ROM updates.</li>
       <li><strong>Look for what is missing.</strong> HTC's reference pages for the Media Link HD, DLNA and device admin APIs are already gone from its server. If you have an old copy of the OpenSense SDK or its documentation, please keep it and <a href="https://kashcotton.com" target="_blank" rel="noopener">tell us</a>.</li>
       <li><strong>Pass the letter on inside HTC.</strong> If you work there or know someone who does, please get it to the people who run HTCdev or decide what happens to it. Please do not send us keys, internal files or anything else HTC has not released.</li>
       <li><strong>Support the archive.</strong> Everything here is free. If you want to help with the time and storage it takes, you can support Kash Cotton, who runs it, through <a href="https://github.com/sponsors/kashcotton" target="_blank" rel="noopener">GitHub Sponsors</a> or <a href="https://ko-fi.com/kashcotton" target="_blank" rel="noopener">Ko-fi</a>. Donations do not go to HTC.</li>
@@ -376,7 +378,7 @@ LETTER_PAGE_HTML = render_static_page(
     <div class="rv-email" id="email-htc">
     <h3>Email HTC yourself</h3>
     <p>Here is a shorter version you can send. Add your name at the end, and change anything you like.</p>
-    <p>Send it to <strong>""" + EMAIL_TO + """</strong>, HTC's address for issues with the HTCdev site. You can also paste it into the chat or email options on <a href="https://www.htc.com/us/contact/support/" target="_blank" rel="noopener">HTC's support page</a>.</p>
+    <p>Send it to <strong>nam_support@htc.com</strong> and <strong>spokesman@htc.com</strong>. If one of them bounces, the other may still get through. You can also paste it into the chat or email options on <a href="https://www.htc.com/us/contact/support/" target="_blank" rel="noopener">HTC's support page</a>.</p>
     <p><label for="rv-email-to">To</label>
     <input type="text" id="rv-email-to" class="nostyle" value=\"""" + EMAIL_TO + """\" /></p>
     <p><label for="rv-email-subject">Subject</label>
@@ -389,7 +391,7 @@ LETTER_PAGE_HTML = render_static_page(
 
     <div class="rv-email" id="post-htc">
     <h3>Send a letter by post</h3>
-    <p>Print the message above, sign it, and send it to the office nearest you. Email HTC as well, because post is unlikely to arrive before December 31.</p>
+    <p>Print the message above, sign it, and send it to the office nearest you. Email HTC as well, because post can take weeks.</p>
     <div class="rv-addresses">
       <p><strong>Global headquarters</strong><br />HTC Corporation<br />Attn: HTCdev<br />No. 1, Ln. 21, Xinghua Road<br />Taoyuan District, Taoyuan City 330<br />Taiwan</p>
       <p><strong>United States</strong><br />HTC America, Inc.<br />Attn: HTCdev<br />1625 Shattuck Ave., Suite 300<br />Berkeley, CA 94709<br />USA</p>
