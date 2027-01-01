@@ -30,14 +30,15 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-labelledby', 'rv-memorial-name');
-    box.innerHTML = '<div class="rv-m-wrap"><div class="rv-m-main">'
+    box.innerHTML = '<div class="rv-m-bar"><div class="rv-m-in"><span class="rv-m-logo" role="img" aria-label="HTCdev Reborn"></span>'
+      + '<span class="rv-m-sub" aria-hidden="true">REBORN</span><span class="rv-m-who">Unofficial community archive</span></div></div>'
+      + '<div class="rv-m-stage"><div class="rv-m-main">'
       + '<div class="rv-m-phone" role="img" aria-label="An HTC Sensation with its screen off"></div>'
-      + '<h1 id="rv-memorial-name">HTCdev</h1><p class="rv-m-years">2011&ndash;2026</p>'
+      + '<div class="rv-m-text"><h1 id="rv-memorial-name">HTCdev</h1><p class="rv-m-years">2011&ndash;2026</p>'
       + '<p class="rv-m-note">HTC\'s developer site is now offline. Its guides, documentation and downloads are preserved here.</p>'
-      + '<button type="button" id="rv-memorial-enter">Continue to HTCdev Reborn</button>'
+      + '<button type="button" id="rv-memorial-enter">Continue to HTCdev Reborn</button></div></div></div>'
       + '<p class="rv-m-auto">' + (preview ? 'Preview only. The live page will give the date and time that htcdev.com went offline.'
-        : 'This page was displayed automatically after our monitoring confirmed that htcdev.com went offline on ' + local(when) + '.') + '</p>'
-      + '</div></div>';
+        : 'This page was displayed automatically after our monitoring confirmed that htcdev.com went offline on ' + local(when) + '.') + '</p>';
     document.body.appendChild(box);
     root.className += ' rv-memorial-on';
     var enter = document.getElementById('rv-memorial-enter');
