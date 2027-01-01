@@ -294,13 +294,13 @@ EMAIL_TO = "nam_support@htc.com, spokesman@htc.com"
 EMAIL_SUBJECT = "Please release an offline HTC bootloader unlock service"
 EMAIL_BODY = """Hello HTC,
 
-HTC said HTCdev would close on December 31, 2026, and the site has already gone offline once. Without it, there is no official way to unlock the bootloader of an HTC phone, because only your server can create the Unlock_code.bin file each phone needs.
+HTCdev closed on December 31, 2026, and its address now leads to HTC's main website. There is no longer an official way to unlock the bootloader of an HTC phone, because only your server can create the Unlock_code.bin file each phone needs.
 
-Please release an offline unlock service so that owners can always unlock their phones. Any one of these would help:
+Please release an offline unlock service so that owners can unlock their phones again. Any one of these would help:
 
 1. An offline tool that turns an identifier token into an Unlock_code.bin file, for every phone HTCdev supported.
 2. A final signed unlock file or update for each supported model.
-3. If neither is ready yet, please keep the token page running until one is.
+3. If neither is ready yet, please bring the token page back until one is.
 
 These phones still work. Unlocking them lets owners run newer community software, use the kernel source code you published, and keep the phones out of the trash.
 
@@ -323,7 +323,7 @@ LETTER_PAGE_HTML = render_static_page(
 
     <p class="rv-letter-jump"><a href="#help">How you can help</a> &nbsp;|&nbsp; <a href="#email-htc">Email HTC yourself</a></p>
 
-    <div class="rv-box"><strong>Update, December 31, 2026:</strong> HTCdev went offline for a while today and then came back. It could close for good at any time. HTC has not released an offline unlock service that we know of, so we are still asking. The letter below is unchanged.</div>
+    <div class="rv-box"><strong>Update, December 31, 2026:</strong> HTCdev has closed, and its address now leads to HTC's main website. HTC has not released an offline unlock service that we know of, so we are still asking. The letter below is unchanged.</div>
 
     <p>To HTC Corporation,</p>
 
@@ -361,10 +361,10 @@ LETTER_PAGE_HTML = render_static_page(
 
     <div class="rv-help" id="help">
     <h3>How you can help</h3>
-    <p>HTC said HTCdev would close on December 31, 2026. The site has already gone offline once, so the first two matter most.</p>
+    <p>HTCdev has closed, so asking HTC directly matters most now.</p>
     <ol>
       <li><strong>Email HTC.</strong> Use the <a href="#email-htc">ready-made message below</a>. One polite message in your own words, naming the phone you own, is worth more than many identical ones.</li>
-      <li><strong>Save the unlock file for every HTC phone you own.</strong> If <a href="https://www.htcdev.com/bootloader/" target="_blank" rel="noopener">HTC's own site</a> still loads, get your identifier token by following the <a href="/bootloader/unlock-instructions/">unlock instructions</a> and submit it there now. HTC emails you <code>Unlock_code.bin</code>. Getting the file does not unlock the phone. That only happens if you flash it. If the site is down, search your email and old computers for a file you already have. Each file only works on the phone it was made for. Name each file after its phone and keep two copies in different places.</li>
+      <li><strong>Back up any unlock file you already have.</strong> Search your email and old computers for <code>Unlock_code.bin</code>. Each file only works on the phone it was made for, and HTCdev can no longer send a new one. Name each file after its phone and keep two copies in different places.</li>
       <li><strong>Write to HTC by post.</strong> A paper letter can still make the case. Use the <a href="#post-htc">addresses below</a>.</li>
       <li><strong>Share this page.</strong> Post it where HTC owners, Android developers and phone collectors will see it, and tell friends who still have an HTC phone in a drawer.</li>
       <li><strong>Save the files your phone needs.</strong> Find your model in the <a href="/devcenter/downloads/">download catalog</a> and keep a copy of its kernel source code and any ROM updates.</li>
